@@ -1,0 +1,377 @@
+{
+ "judul": "The Shoes Came Back Muddy",
+ "bahasa": "en",
+ "seed": 2513,
+ "panjang": [
+  60,
+  70
+ ],
+ "tokoh": [
+  {
+   "id": "bram",
+   "bukti": "Bram",
+   "gender": "laki-laki",
+   "umur": "58 tahun",
+   "wujud": "tukang sol bertubuh pendek lebar, celemek kulit cokelat, kacamata bulat, kumis tebal, lengan baju digulung"
+  },
+  {
+   "id": "noah",
+   "bukti": "Noah",
+   "gender": "laki-laki",
+   "umur": "34 tahun",
+   "wujud": "suami tinggi ramping, jas kerja abu-abu, rambut disisir rapi, tas kantor sempit, wajah mudah panik"
+  },
+  {
+   "id": "lina",
+   "bukti": "Lina",
+   "gender": "perempuan",
+   "umur": "32 tahun",
+   "wujud": "istri bertubuh mungil, gaun hijau zaitun, rambut sanggul rendah, syal kuning pucat, rok panjang berujung lumpur"
+  }
+ ],
+ "tempat": [
+  {
+   "id": "bengkel-sepatu",
+   "bukti": "shop"
+  }
+ ],
+ "suara": {
+  "bram": {
+   "gender": "laki-laki"
+  },
+  "noah": {
+   "gender": "laki-laki"
+  },
+  "lina": {
+   "gender": "perempuan"
+  }
+ },
+ "ucapan": [
+  {
+   "id": "l01",
+   "siapa": "narator",
+   "teks": "Bram cleaned Noah's shoes on Monday. On Tuesday, they came back muddy."
+  },
+  {
+   "id": "l02",
+   "siapa": "noah",
+   "teks": "I never wore them."
+  },
+  {
+   "id": "l03",
+   "siapa": "bram",
+   "teks": "Then your shoes went walking alone."
+  },
+  {
+   "id": "l04",
+   "siapa": "narator",
+   "teks": "Bram cleaned them again. Next morning, fresh mud covered both toes."
+  },
+  {
+   "id": "l05",
+   "siapa": "noah",
+   "teks": "I work late. I swear."
+  },
+  {
+   "id": "l06",
+   "siapa": "lina",
+   "teks": "He does. I checked."
+  },
+  {
+   "id": "l07",
+   "siapa": "narator",
+   "teks": "Lina smiled too quickly. Her skirt hid one muddy hem."
+  },
+  {
+   "id": "l08",
+   "siapa": "bram",
+   "teks": "Bring them tomorrow."
+  },
+  {
+   "id": "l09",
+   "siapa": "narator",
+   "teks": "That night, Bram painted one sole bright red."
+  },
+  {
+   "id": "l10",
+   "siapa": "noah",
+   "teks": "Why red?"
+  },
+  {
+   "id": "l11",
+   "siapa": "bram",
+   "teks": "So the mud cannot hide."
+  },
+  {
+   "id": "l12",
+   "siapa": "narator",
+   "teks": "Next morning, red footprints crossed the shop floor."
+  },
+  {
+   "id": "l13",
+   "siapa": "lina",
+   "teks": "Those are not mine."
+  },
+  {
+   "id": "l14",
+   "siapa": "narator",
+   "teks": "But one red print stopped under Lina's chair."
+  },
+  {
+   "id": "l15",
+   "siapa": "noah",
+   "teks": "You followed me?"
+  },
+  {
+   "id": "l16",
+   "siapa": "lina",
+   "teks": "Every night. You really were working."
+  },
+  {
+   "id": "l17",
+   "siapa": "bram",
+   "teks": "Then the shoes can rest."
+  },
+  {
+   "id": "l18",
+   "siapa": "narator",
+   "teks": "Noah laughed, Lina took his hand, and the red footprints led them home."
+  }
+ ],
+ "adegan": [
+  {
+   "id": "bengkel-pagi",
+   "tempat": "bengkel-sepatu",
+   "tokoh": [
+    "bram",
+    "noah",
+    "lina"
+   ],
+   "denah": "Meja sol Bram di tengah kiri, rak sepatu di dinding belakang, pintu bengkel di kanan belakang, kursi Lina di kanan depan, kotak sepatu di atas meja; Noah berdiri di depan meja, Lina bergerak dari pintu ke kursinya, Bram tetap di belakang meja sampai akhir, kamera tinggal di sisi depan bengkel dan mengikuti benda kunci dari kotak ke sol merah lalu jejak di lantai."
+  }
+ ],
+ "shot": [
+  {
+   "id": "s01",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Bram cleaned Noah's shoes on Monday. On Tuesday, they came back muddy."
+   ],
+   "sebab": "Kotak dibuka dan lumpur segar langsung terlihat di sepatu bersih",
+   "ucapan": [
+    "l01"
+   ],
+   "lama": 6.4
+  },
+  {
+   "id": "s02",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "I never wore them."
+   ],
+   "sebab": "Noah menyangkal memakai sepatu berlumpur itu",
+   "ucapan": [
+    "l02"
+   ],
+   "sambung": "Noah menunjuk sepatu sambil menggeleng"
+  },
+  {
+   "id": "s03",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Then your shoes went walking alone."
+   ],
+   "sebab": "Bram menyimpulkan sepatu berjalan sendiri",
+   "ucapan": [
+    "l03"
+   ],
+   "sambung": "Bram mengangkat sepatu seperti tersangka"
+  },
+  {
+   "id": "s04",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Bram cleaned them again. Next morning, fresh mud covered both toes."
+   ],
+   "sebab": "Sepatu kembali berlumpur untuk kedua kalinya",
+   "ucapan": [
+    "l04"
+   ],
+   "sambung": "Sikat Bram berhenti saat lumpur baru terlihat",
+   "lama": 6.2
+  },
+  {
+   "id": "s05",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "I work late. I swear."
+   ],
+   "sebab": "Noah membela diri soal kerja lembur",
+   "ucapan": [
+    "l05"
+   ],
+   "sambung": "Noah menepuk dada untuk membela diri"
+  },
+  {
+   "id": "s06",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "He does. I checked."
+   ],
+   "sebab": "Lina mengaku sudah memeriksa Noah",
+   "ucapan": [
+    "l06"
+   ],
+   "sambung": "Lina masuk di samping Noah dan menjawab terlalu cepat"
+  },
+  {
+   "id": "s07",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Lina smiled too quickly. Her skirt hid one muddy hem."
+   ],
+   "sebab": "Ujung rok Lina yang berlumpur memberi petunjuk",
+   "ucapan": [
+    "l07"
+   ],
+   "sambung": "Senyum Lina membawa mata turun ke ujung roknya",
+   "lama": 5.6
+  },
+  {
+   "id": "s08",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Bring them tomorrow."
+   ],
+   "sebab": "Bram meminta sepatu dibawa lagi besok",
+   "ucapan": [
+    "l08"
+   ],
+   "sambung": "Bram menyerahkan kotak sepatu kepada Noah"
+  },
+  {
+   "id": "s09",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "That night, Bram painted one sole bright red."
+   ],
+   "sebab": "Bram mengecat satu sol menjadi merah terang",
+   "ucapan": [
+    "l09"
+   ],
+   "sambung": "Kuas Bram menyapu sol dengan cat merah",
+   "lama": 5.8
+  },
+  {
+   "id": "s10",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Why red?"
+   ],
+   "sebab": "Noah mempertanyakan warna merah pada sol sepatunya",
+   "ucapan": [
+    "l10"
+   ],
+   "sambung": "Noah menatap sol merah yang terangkat"
+  },
+  {
+   "id": "s11",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "So the mud cannot hide."
+   ],
+   "sebab": "Bram menjelaskan jebakan sol merah",
+   "ucapan": [
+    "l11"
+   ],
+   "sambung": "Bram memutar sol merah ke cahaya lampu"
+  },
+  {
+   "id": "s12",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Next morning, red footprints crossed the shop floor."
+   ],
+   "sebab": "Jejak merah muncul melintasi lantai bengkel",
+   "ucapan": [
+    "l12"
+   ],
+   "sambung": "Jejak merah memimpin mata melintasi lantai",
+   "lama": 6.0
+  },
+  {
+   "id": "s13",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Those are not mine."
+   ],
+   "sebab": "Lina menyangkal jejak merah itu miliknya",
+   "ucapan": [
+    "l13"
+   ],
+   "sambung": "Lina mundur dari jejak merah terdekat"
+  },
+  {
+   "id": "s14",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "But one red print stopped under Lina's chair."
+   ],
+   "sebab": "Jejak merah berhenti di bawah kursi Lina",
+   "ucapan": [
+    "l14"
+   ],
+   "sambung": "Jejak terakhir berhenti tepat di bawah kursi Lina",
+   "lama": 5.4
+  },
+  {
+   "id": "s15",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "You followed me?"
+   ],
+   "sebab": "Noah menyadari istrinya telah mengikutinya setiap malam",
+   "ucapan": [
+    "l15"
+   ],
+   "sambung": "Noah berbalik dari jejak ke wajah Lina"
+  },
+  {
+   "id": "s16",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Every night. You really were working."
+   ],
+   "sebab": "Lina mengaku mengikuti Noah setiap malam",
+   "ucapan": [
+    "l16"
+   ],
+   "sambung": "Lina menunduk lalu mengakui perbuatannya"
+  },
+  {
+   "id": "s17",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Then the shoes can rest."
+   ],
+   "sebab": "Bram menutup misteri sepatu berlumpur",
+   "ucapan": [
+    "l17"
+   ],
+   "sambung": "Bram meletakkan sepatu bersih di rak"
+  },
+  {
+   "id": "s18",
+   "adegan": "bengkel-pagi",
+   "kutipan": [
+    "Noah laughed, Lina took his hand, and the red footprints led them home."
+   ],
+   "sebab": "Noah dan Lina pulang mengikuti jejak merah",
+   "ucapan": [
+    "l18"
+   ],
+   "sambung": "Tangan Lina menggenggam tangan Noah di atas jejak merah",
+   "lama": 7.2
+  }
+ ]
+}
