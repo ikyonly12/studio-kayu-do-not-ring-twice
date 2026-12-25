@@ -2,6 +2,8 @@
 
 Berisi pertanyaan, bukan pilihan jadi. Jawabannya selalu datang dari naskah pengguna, jadi dua naskah yang berbeda harus menghasilkan film yang berbeda.
 
+> Directing di sini berarti dua belas aspek: struktur, narator, blocking, akting, kamera, lensa, cahaya, tempo, bunyi, teks, bahan, payoff. Pertanyaan umumnya di bawah; pertanyaan khusus genremu dari `node alat/arahan.mjs --genre <nama>`. Bila keduanya berbeda, genrenya yang menang.
+
 ## Sebelum menulis shot
 
 1. Satu kalimat: siapa mau apa, apa yang menghalangi, dan apa harganya? Bila naskah tidak menyebutnya, katakan kepada pengguna. Jangan mengarangnya.
@@ -20,13 +22,13 @@ Berisi pertanyaan, bukan pilihan jadi. Jawabannya selalu datang dari naskah peng
 - **Sambungannya**: apa yang membuat penonton ingin melihat gambar berikutnya, dan di mana matanya saat gambarnya diganti?
 - **Gambar lebih dulu, kata menyusul.** Muka perlu waktu untuk dibaca sesudah hal besar terjadi.
 
-Tulis panjang semua shot sebagai deret angka. Bila angkanya hampir sama semua, temponya belum mengikuti cerita. Kejar-kejaran, panik, dan perang: pendek dan langsung bergerak. Keputusan dan kehilangan: beri ruang.
+Tulis panjang semua shot sebagai deret angka. Bila angkanya hampir sama semua, temponya belum mengikuti cerita. Rentang tiap genre ada di `11-DIRECTING-PER-GENRE.md`; di dalam rentang itu, kejadiannya yang menentukan.
 
 ## Akting boneka kayu
 
 Mukanya keras dan sendinya terlihat, jadi perasaan dibaca dari **mata, alis, miring kepala, bahu, dan tangan**.
 
-- Reaksi berurutan: mata, kepala, badan, lalu tangan. Selisihnya beberapa gambar saja. Saat panik jaraknya merapat, saat ragu merenggang.
+- Reaksi berurutan: mata, kepala, badan, lalu tangan. Selisihnya beberapa gambar saja. Saat panik jaraknya merapat, saat ragu merenggang. Genre mengubahnya juga: horor menahan gerak di tengah, komedi terlambat setengah detik lalu tepat, haru hampir tidak bergerak.
 - Tulis kata kerja batinnya: menahan, menimbang, menolak, berpura-pura. "Sedih" tidak bisa dimainkan.
 - Beri tangan pekerjaan yang ada di cerita.
 - Yang mendengarkan juga punya pendapat. Reaksinya terlambat sedikit dan berbeda.

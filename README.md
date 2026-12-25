@@ -1,9 +1,10 @@
 # Studio Kayu
 
-**Gaya:** Boneka Kayu 3D · **Versi:** 5.0.0 · **Hasil:** video pendek tegak 9:16, 24 gambar per detik, bersuara dan berteks
+**Gaya:** Boneka Kayu 3D · **Versi:** 6.0.0 · **Hasil:** video pendek tegak 9:16, 24 gambar per detik, bersuara dan berteks
 
 > **ZIP INI ADALAH PANDUAN, MESIN, DAN REFERENSI GAYA. BUKAN TEMPLATE SCENE.**
 > Setiap episode dibangun dari pembedahan naskahnya sendiri: tempat, benda, tokoh, blocking, akting, kamera, dan cahaya baru.
+> Dua belas aspek penyutradaraan mengikuti genre naskahnya, dan diukur: `panduan/11-DIRECTING-PER-GENRE.md`.
 
 ## Tujuan
 
@@ -49,21 +50,27 @@ Untuk suara Inggris gratis: `pip install ptts`.
 |---|---|
 | Memeriksa lingkungan (doctor) | `node alat/doktor.mjs` |
 | Memulai cerita | `node alat/baru.mjs --cerita <id> --naskah naskah.txt` |
+| Prinsip, pertanyaan, dan patokan satu genre | `node alat/arahan.mjs --genre <nama>` |
+| Sudah sampai mana, dan berikutnya apa | `node alat/keadaan.mjs --cerita <id>` |
 | Still satu tokoh, tempat, atau shot | `node alat/lihat.mjs --cerita <id> --shot s01 --di 0,1.2` |
+| Gerak satu shot, 6 gambar per detik | `node alat/lihat.mjs --cerita <id> --shot s01 --strip` |
 | Denah dari atas | `node alat/denah.mjs --cerita <id>` |
 | Still sheet dan pemeriksaan | `node alat/periksa.mjs --cerita <id>` |
 | Matriks naskah dan gambar | `node alat/matriks.mjs --cerita <id>` |
+| Penilai yang belum membaca naskah | `node alat/penilai.mjs --cerita <id>` |
 | Animatic bersuara | `node alat/pratinjau.mjs --cerita <id>` |
 | Draf utuh | `node alat/film.mjs --cerita <id> --mutu draf` |
-| Final | `node alat/film.mjs --cerita <id> --mutu final --disetujui "<kata pengguna>"` |
+| Mencatat persetujuan pengguna | `node alat/setuju.mjs --cerita <id> --kutipan "<kata pengguna>"` |
+| Final | `node alat/film.mjs --cerita <id> --mutu final` |
 | Menggabungkan hasil GitHub Actions | `node alat/gabung.mjs --cerita <id> --dari <folder>` |
 | Pemeriksaan akhir, master, dan WhatsApp | `node alat/serah.mjs --cerita <id>` |
+| Mengosongkan ruang | `node alat/bersih.mjs --cerita <id>` |
 
 ## Isi folder
 
 | Folder | Isi |
 |---|---|
-| `panduan/` | Sepuluh panduan bernomor menurut urutan baca |
+| `panduan/` | Sebelas panduan bernomor menurut urutan baca |
 | `mesin/` | Mesin gambar, rig, gerak, bahan, cahaya, cuaca, suara. Dipakai ulang untuk semua cerita |
 | `mesin/tambahan/` | Tempat kemampuan baru buatan Muse |
 | `alat/` | Semua perintah di atas, dan pemeriksanya |
@@ -89,3 +96,5 @@ Penjelasan tiap berkas: `MANIFEST.md`. Lisensi: `LICENSES.md`. Perubahan: `CHANG
 - Tulisan di dalam adegan hanya A–Z, angka, dan tanda baca umum.
 - Ukuran final tetap 720 × 1280.
 - Musik tidak disertakan.
+- Patokan genre adalah kebiasaan kerja studio ini, bukan hasil riset penonton.
+- Pemeriksa tembus mengukur badan sebagai kapsul: rambut, topi, dan hiasan tidak ikut dihitung.

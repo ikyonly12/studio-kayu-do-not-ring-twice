@@ -11,7 +11,7 @@ elif sys.argv[1] == '--pasang':
 else:
     o, lama, sb = {}, None, None
     for f in sys.argv[1:]:
-        n = Path(f).stem; a = baca(f); k = n.rsplit('-', 1)[0]; o[n] = {'terang': float(np.percentile(a, 75)), 'ragam': float(a.std())}
+        n = Path(f).stem; a = baca(f); k = n.rsplit('-', 1)[0]; o[n] = {'terang': float(np.percentile(a, 75)), 'ragam': float(a.std()), 'rata': float(a.mean()), 'gelap': float((a < 0.1).mean()), 'kontras': float(np.percentile(a, 90) - np.percentile(a, 10))}
         if k == sb: o[n]['beda'] = float(np.abs(a - lama).mean())
         else: o[n]['beda'] = 0.0
         lama, sb = a, k

@@ -1,0 +1,730 @@
+{
+ "judul": "Written in Fog",
+ "bahasa": "en",
+ "seed": 251225,
+ "panjang": [
+  60,
+  70
+ ],
+ "tokoh": [
+  {
+   "id": "june",
+   "bukti": "June",
+   "gender": "perempuan",
+   "umur": "34 tahun",
+   "wujud": "perempuan ramping bercelemek kafe krem, rambut cokelat dikepang ke samping, lengan panjang hijau tua, syal kecil merah bata"
+  },
+  {
+   "id": "theo",
+   "bukti": "Theo",
+   "gender": "laki-laki",
+   "umur": "36 tahun",
+   "wujud": "laki-laki tinggi bahu lebar, mantel panjang biru malam, topi datar abu, tas selempang sempit, sepatu cokelat"
+  }
+ ],
+ "tempat": [
+  {
+   "id": "kafe-stasiun",
+   "bukti": "station cafe"
+  }
+ ],
+ "suara": {
+  "june": {
+   "gender": "perempuan"
+  },
+  "theo": {
+   "gender": "laki-laki"
+  }
+ },
+ "ucapan": [
+  {
+   "id": "l01",
+   "siapa": "june",
+   "teks": "Stay."
+  },
+  {
+   "id": "l02",
+   "siapa": "theo",
+   "teks": "The last train is coming."
+  },
+  {
+   "id": "l03",
+   "siapa": "june",
+   "teks": "Then go."
+  },
+  {
+   "id": "l04",
+   "siapa": "june",
+   "teks": "Every night, I wrote one word in the fog."
+  },
+  {
+   "id": "l04b",
+   "siapa": "theo",
+   "teks": "Every night, I answered."
+  },
+  {
+   "id": "l05",
+   "siapa": "theo",
+   "teks": "You never speak."
+  },
+  {
+   "id": "l06",
+   "siapa": "june",
+   "teks": "You never stay."
+  },
+  {
+   "id": "l07",
+   "siapa": "june",
+   "teks": "One word. No names."
+  },
+  {
+   "id": "l08",
+   "siapa": "theo",
+   "teks": "Safer."
+  },
+  {
+   "id": "l09",
+   "siapa": "june",
+   "teks": "Safer is lonely."
+  },
+  {
+   "id": "l10",
+   "siapa": "theo",
+   "teks": "I know your handwriting."
+  },
+  {
+   "id": "l11",
+   "siapa": "june",
+   "teks": "I know your footsteps."
+  },
+  {
+   "id": "l12",
+   "siapa": "narator",
+   "teks": "Neither asked for more, because more could end it."
+  },
+  {
+   "id": "l13",
+   "siapa": "narator",
+   "teks": "Their fingers met through the cold glass, but never touched."
+  },
+  {
+   "id": "l14",
+   "siapa": "june",
+   "teks": "I worked in the station cafe."
+  },
+  {
+   "id": "l14b",
+   "siapa": "theo",
+   "teks": "I only pretended to wait."
+  },
+  {
+   "id": "l15",
+   "siapa": "theo",
+   "teks": "I missed it again."
+  },
+  {
+   "id": "l16",
+   "siapa": "june",
+   "teks": "You miss it every night."
+  },
+  {
+   "id": "l17",
+   "siapa": "theo",
+   "teks": "Because you write."
+  },
+  {
+   "id": "l18",
+   "siapa": "june",
+   "teks": "Because you answer."
+  },
+  {
+   "id": "l19",
+   "siapa": "theo",
+   "teks": "Then open the door."
+  },
+  {
+   "id": "l20",
+   "siapa": "june",
+   "teks": "It was never locked."
+  },
+  {
+   "id": "l21",
+   "siapa": "theo",
+   "teks": "Two cups?"
+  },
+  {
+   "id": "l22",
+   "siapa": "june",
+   "teks": "I made yours at eleven."
+  },
+  {
+   "id": "l23",
+   "siapa": "theo",
+   "teks": "Finally."
+  },
+  {
+   "id": "l24",
+   "siapa": "narator",
+   "teks": "On the clean glass, one word remained. Finally."
+  }
+ ],
+ "genre": {
+  "utama": "romantis",
+  "alasan": "Because you write. Because you answer. I made yours at eleven."
+ },
+ "arahan": {
+  "struktur": "s01 STAY menjadi pertanyaan, s11 jari hampir menyentuh menjadi puncak jarak, s17 pintu dan dua cangkir menjawab tanpa pengakuan besar",
+  "narator": "narator hanya menyebut ketakutan s10, jari s11, dan kata terakhir s18, sedangkan ritual dan kebenaran diucapkan June dan Theo di s05 dan s12",
+  "blocking": "kaca besar di tengah memisahkan June di dalam dan Theo di peron s01 sampai s16, lalu pintu s17 menghapus penghalang itu",
+  "akting": "tatapan tertahan dan tangan yang berhenti di s07 s10 s11 mendahului kata, mata bertemu penuh baru pada s16",
+  "kamera": "s01 sampai s06 memisahkan wajah oleh kaca, s11 menyatukan jari dalam bidikan dekat, s17 pertama kali keduanya berbagi ruang tanpa kaca",
+  "lensa": "lensa lebar memperlihatkan peron dan kafe s04, lalu menyempit pada jari s11 dan wajah s16 mengikuti kedekatan mereka",
+  "cahaya": "lampu kafe hangat jatuh pada June dan tepi wajah Theo s01, latar peron biru sejuk, cahaya kereta hanya lewat s13",
+  "tempo": "jeda hening s07 dan s13 lebih panjang daripada jawaban pendek s08, lalu s19 ditahan sesudah kata terakhir",
+  "bunyi": "bunyi kereta mengecil saat jari bertemu s11, hening s13 ketika kereta pergi, bunyi cangkir kecil menjadi payoff s17",
+  "teks": "teks kecil menjauh dari STAY s01 dan FINALLY s18 supaya tulisan di kaca tetap menjadi pusat gambar",
+  "bahan": "embun dingin, kayu kafe hangat, kain celemek June, mantel Theo, dan dua cangkir menjadi benda yang berpindah arti s17",
+  "payoff": "June membuka pintu s17 dan dua cangkir yang sudah dibuat sejak jam sebelas menjadi jawaban ya tanpa pidato cinta",
+  "janji": [
+   {
+    "apa": "jarak June dan Theo berubah dari terpisah kaca, jari hampir menyentuh, sampai berbagi sisi yang sama",
+    "shot": [
+     "s11",
+     "s16",
+     "s17"
+    ]
+   }
+  ],
+  "tahu": [
+   {
+    "shot": "s04",
+    "penonton": "dua cangkir menunjukkan June sudah menunggu seseorang",
+    "tokoh": "Theo belum tahu cangkir kedua dibuat untuknya"
+   },
+   {
+    "shot": "s12",
+    "penonton": "June bekerja di kafe dan Theo hanya berpura-pura menunggu",
+    "tokoh": "keduanya belum berani mengakui alasan datang tiap malam"
+   }
+  ],
+  "palet": {
+   "dominan": "#243746",
+   "kedua": "#8a5a34",
+   "aksen": "#d96b4f"
+  }
+ },
+ "hening": [
+  {
+   "shot": "s13",
+   "di": 1.2,
+   "lama": 1.8
+  }
+ ],
+ "adegan": [
+  {
+   "id": "kafe-malam",
+   "tempat": "kafe-stasiun",
+   "tokoh": [
+    "june",
+    "theo"
+   ],
+   "denah": "Kaca besar kafe berada di bidang z nol, June di dalam kafe sisi z negatif, Theo di peron sisi z positif, pintu di kanan kaca, meja dua cangkir di kiri dalam, rel dan kereta di belakang Theo; kamera bergantian dari peron dan dalam kafe tetapi tidak menyeberangi garis tatapan June Theo sampai pintu dibuka."
+  }
+ ],
+ "abaikan": [
+  { "shot": "s01", "jenis": "tangan-merayap", "alasan": "telapak June bergerak perlahan lalu menetap menekan kaca sampai ia berkata pergi" },
+  { "shot": "s02", "jenis": "garis", "alasan": "potongan balik memperlihatkan wajah Theo membaca Stay dari dalam kafe stasiun" },
+  { "shot": "s10", "jenis": "tangan-merayap", "alasan": "tangan kiri Theo mendekat perlahan menuju telapak June di balik kaca jendela" },
+  { "shot": "s12", "jenis": "potongan-kembar", "alasan": "potongan dari telapak di kaca ke pengakuan June menjaga sisi layar dan arah tatapan yang sama" },
+  { "shot": "s18", "jenis": "putar-cepat", "alasan": "Theo berputar menghadap June ketika tiba di sisi meja kafe" },
+  { "shot": "s17", "jenis": "putar-cepat", "alasan": "June berputar di koridor sempit menuju kursi meja sesudah membuka pintu untuk Theo" },
+  { "shot": "s16", "jenis": "muka-terhalang", "alasan": "muka June tertutup sesaat di awal shot sebelum barisnya lalu terbaca utuh di balik kaca" },
+  { "shot": "s17", "jenis": "muka-terhalang", "alasan": "muka Theo tertutup bingkai kafe sesaat di awal shot lalu terbaca utuh di panel pintu" },
+  { "shot": "s14", "jenis": "muka-mepet", "alasan": "kepang June menyentuh tepi kanan sesaat di awal shot sementara mukanya utuh terbaca di balik kaca" }
+ ],
+ "shot": [
+  {
+   "id": "s01",
+   "adegan": "kafe-malam",
+   "peran": [
+    "hook",
+    "usaha"
+   ],
+   "kutipan": [
+    "Stay."
+   ],
+   "sebab": "Jari June menulis STAY di embun dan wajah Theo muncul samar di sisi lain",
+   "lama": 2.44,
+   "ucapan": [
+    {
+     "id": "l01",
+     "di": 0.25,
+     "jeda": 0.2
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "finger_glass",
+     "di": 0.3,
+     "lama": 0.9,
+     "db": -25
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "adegan": "kafe-malam",
+   "peran": [
+    "reaksi",
+    "tunggu"
+   ],
+   "kutipan": [
+    "The last train is coming."
+   ],
+   "sebab": "Theo membaca kata itu sementara cahaya kereta terakhir mendekat di belakangnya",
+   "lama": 2.76,
+   "ucapan": [
+    {
+     "id": "l02",
+     "di": 0.25,
+     "jeda": 0.2
+    }
+   ],
+   "sambung": "Mata Theo naik dari STAY ke wajah June",
+   "bunyi": [
+    {
+     "nama": "train_arrive",
+     "di": 0.3,
+     "lama": 2.2,
+     "db": -26
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "adegan": "kafe-malam",
+   "peran": [
+    "reaksi",
+    "balik"
+   ],
+   "kutipan": [
+    "Then go."
+   ],
+   "sebab": "June menantang Theo pergi padahal tangannya tetap menempel di kaca",
+   "lama": 1.87,
+   "ucapan": [
+    {
+     "id": "l03",
+     "di": 0.25,
+     "jeda": 0.2
+    }
+   ],
+   "sambung": "Tangan June tetap di kaca saat kata pergi diucapkan"
+  },
+  {
+   "id": "s04",
+   "adegan": "kafe-malam",
+   "peran": [
+    "orientasi",
+    "usaha"
+   ],
+   "kutipan": [
+    "Every night, I wrote one word in the fog."
+   ],
+   "sebab": "Ritual satu kata terlihat dari bekas tulisan lama dan dua cangkir yang menunggu",
+   "lama": 2.75,
+   "sambung": "Bekas kata lama di embun membawa mata ke meja kafe"
+  },
+  {
+   "id": "s05",
+   "adegan": "kafe-malam",
+   "peran": [
+    "usaha",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Every night, I wrote one word in the fog.",
+    "Every night, I answered."
+   ],
+   "sebab": "Narator menyebut ritual tiap malam sementara June dan Theo bergantian menulis dan menjawab",
+   "lama": 5.2,
+   "ucapan": [
+    {
+     "id": "l04",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l04b"
+   ],
+   "sambung": "Jari Theo menjawab di sisi kaca yang berlawanan",
+   "bunyi": [
+    {
+     "nama": "finger_glass",
+     "di": 0.4,
+     "lama": 0.9,
+     "db": -24
+    },
+    {
+     "nama": "finger_glass",
+     "di": 2.8,
+     "lama": 0.9,
+     "db": -26
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "adegan": "kafe-malam",
+   "peran": [
+    "usaha",
+    "reaksi"
+   ],
+   "kutipan": [
+    "You never speak.",
+    "You never stay."
+   ],
+   "sebab": "Keduanya saling menuduh tidak bicara dan tidak tinggal dari dua sisi kaca",
+   "lama": 3.92,
+   "ucapan": [
+    {
+     "id": "l05",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l06"
+   ],
+   "sambung": "Tatapan Theo dibalas June tanpa mengalihkan mata"
+  },
+  {
+   "id": "s07",
+   "adegan": "kafe-malam",
+   "peran": [
+    "tunggu",
+    "napas"
+   ],
+   "kutipan": [
+    "Safer is lonely."
+   ],
+   "sebab": "Hening sesudah tuduhan membuat jarak kaca terasa sebagai penghalang utama",
+   "lama": 2.58,
+   "sambung": "Embun menebal di antara dua wajah yang diam"
+  },
+  {
+   "id": "s08",
+   "adegan": "kafe-malam",
+   "peran": [
+    "usaha",
+    "reaksi"
+   ],
+   "kutipan": [
+    "One word. No names.",
+    "Safer.",
+    "Safer is lonely."
+   ],
+   "sebab": "Aturan satu kata tanpa nama dibongkar sebagai rasa aman yang membuat June kesepian",
+   "lama": 4.88,
+   "ucapan": [
+    {
+     "id": "l07",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l08",
+    "l09"
+   ],
+   "sambung": "Senyum kecil Theo hilang saat June menyebut kesepian"
+  },
+  {
+   "id": "s09",
+   "adegan": "kafe-malam",
+   "peran": [
+    "reaksi",
+    "balik"
+   ],
+   "kutipan": [
+    "I know your handwriting.",
+    "I know your footsteps."
+   ],
+   "sebab": "Keduanya mengaku mengenali tulisan tangan dan langkah kaki satu sama lain",
+   "lama": 4.0,
+   "ucapan": [
+    {
+     "id": "l10",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l11"
+   ],
+   "sambung": "Mata June turun ke sepatu Theo lalu kembali ke wajahnya"
+  },
+  {
+   "id": "s10",
+   "adegan": "kafe-malam",
+   "peran": [
+    "tunggu",
+    "petunjuk"
+   ],
+   "kutipan": [
+    "Neither asked for more, because more could end it."
+   ],
+   "sebab": "Ketakutan meminta lebih terlihat dari tangan yang berhenti sebelum menyentuh kaca",
+   "lama": 3.89,
+   "ucapan": [
+    {
+     "id": "l12",
+     "di": 0.25,
+     "jeda": 0.2
+    }
+   ],
+   "sambung": "Tangan June berhenti tepat sebelum jari Theo"
+  },
+  {
+   "id": "s11",
+   "adegan": "kafe-malam",
+   "peran": [
+    "puncak",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Their fingers met through the cold glass, but never touched."
+   ],
+   "sebab": "Jari mereka bertemu melalui kaca dingin tetapi tetap tidak bersentuhan",
+   "lama": 4.46,
+   "ucapan": [
+    {
+     "id": "l13",
+     "di": 0.25,
+     "jeda": 0.2
+    }
+   ],
+   "sambung": "Dua ujung jari sejajar di dua sisi kaca",
+   "bunyi": [
+    {
+     "nama": "train_leave",
+     "di": 0.05,
+     "lama": 3.5,
+     "db": -30
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "adegan": "kafe-malam",
+   "peran": [
+    "balik",
+    "petunjuk"
+   ],
+   "kutipan": [
+    "I worked in the station cafe.",
+    "I only pretended to wait."
+   ],
+   "sebab": "Kebenaran terlihat dari celemek June, dua cangkir, dan tiket Theo yang tidak pernah dipakai",
+   "lama": 4.58,
+   "ucapan": [
+    {
+     "id": "l14",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l14b"
+   ],
+   "sambung": "Celemek June dan tiket lama Theo berada dalam satu bingkai"
+  },
+  {
+   "id": "s13",
+   "adegan": "kafe-malam",
+   "peran": [
+    "tunggu",
+    "napas"
+   ],
+   "kutipan": [
+    "The last train is coming."
+   ],
+   "sebab": "Kereta terakhir datang dan pergi dalam hening sementara Theo tidak bergerak ke kereta",
+   "lama": 3.21,
+   "sambung": "Cahaya kereta melewati wajah Theo yang tetap menatap June",
+   "bunyi": [
+    {
+     "nama": "train_leave",
+     "di": 0.5,
+     "lama": 2.7,
+     "db": -20
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "adegan": "kafe-malam",
+   "peran": [
+    "reaksi",
+    "balik"
+   ],
+   "kutipan": [
+    "I missed it again.",
+    "You miss it every night."
+   ],
+   "sebab": "Theo mengaku ketinggalan kereta dan June membongkar bahwa itu terjadi setiap malam",
+   "lama": 4.4,
+   "ucapan": [
+    {
+     "id": "l15",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l16"
+   ],
+   "sambung": "Theo menoleh ke rel kosong lalu kembali ke June"
+  },
+  {
+   "id": "s15",
+   "adegan": "kafe-malam",
+   "peran": [
+    "usaha",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Because you write.",
+    "Because you answer."
+   ],
+   "sebab": "Pengakuan kecil saling dibalas lewat alasan menulis dan menjawab",
+   "lama": 3.12,
+   "ucapan": [
+    {
+     "id": "l17",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l18"
+   ],
+   "sambung": "Jari Theo menunjuk kata STAY lalu June"
+  },
+  {
+   "id": "s16",
+   "adegan": "kafe-malam",
+   "peran": [
+    "puncak",
+    "usaha"
+   ],
+   "kutipan": [
+    "Then open the door.",
+    "It was never locked."
+   ],
+   "sebab": "Theo meminta pintu dibuka dan June mengungkapkan pintu tidak pernah terkunci",
+   "lama": 4.08,
+   "ucapan": [
+    {
+     "id": "l19",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l20"
+   ],
+   "sambung": "Tangan Theo berpindah dari kaca ke gagang pintu"
+  },
+  {
+   "id": "s17",
+   "adegan": "kafe-malam",
+   "peran": [
+    "payoff",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Two cups?",
+    "I made yours at eleven."
+   ],
+   "sebab": "Pintu terbuka dan dua cangkir membuktikan June sudah menunggu Theo sejak jam sebelas",
+   "lama": 3.83,
+   "ucapan": [
+    {
+     "id": "l21",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l22"
+   ],
+   "sambung": "Dua cangkir beruap terlihat saat Theo masuk",
+   "bunyi": [
+    {
+     "nama": "door_bell",
+     "di": 0.0,
+     "lama": 1.2,
+     "db": -29
+    },
+    {
+     "nama": "cafe_hum",
+     "di": 0.0,
+     "lama": 3.83,
+     "db": -32
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "adegan": "kafe-malam",
+   "peran": [
+    "payoff",
+    "penutup"
+   ],
+   "kutipan": [
+    "Finally.",
+    "On the clean glass, one word remained. Finally."
+   ],
+   "sebab": "Kaca yang jernih menyisakan FINALLY sementara June dan Theo akhirnya berbagi sisi yang sama",
+   "mukaTertutup": "Theo mengucapkan Finally membelakangi kamera saat tiba di sisi meja sementara June menjadi pusat bingkai dan kata FINALLY terbaca di kaca jernih di belakang mereka",
+   "lama": 4.63,
+   "ucapan": [
+    {
+     "id": "l23",
+     "di": 0.25,
+     "jeda": 0.2
+    },
+    "l24"
+   ],
+   "sambung": "Kata FINALLY tertinggal di kaca di belakang mereka",
+   "bunyi": [
+    {
+     "nama": "cafe_hum",
+     "di": 0.0,
+     "lama": 4.63,
+     "db": -32
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "adegan": "kafe-malam",
+   "peran": [
+    "penutup",
+    "napas"
+   ],
+   "kutipan": [
+    "Finally."
+   ],
+   "sebab": "Gambar terakhir ditahan dalam hening pada dua cangkir dan tangan yang akhirnya bersentuhan",
+   "lama": 2.38,
+   "sambung": "Tangan mereka bertemu di meja tanpa kaca di antaranya",
+   "bunyi": [
+    {
+     "nama": "cup_set",
+     "di": 0.5,
+     "lama": 0.6,
+     "db": -22
+    },
+    {
+     "nama": "cafe_hum",
+     "di": 0.0,
+     "lama": 2.38,
+     "db": -32
+    }
+   ]
+  }
+ ],
+ "latar": [
+  {
+   "nama": "cafe_hum",
+   "dari": "s01",
+   "sampai": "s16",
+   "db": -34
+  }
+ ]
+}

@@ -23,6 +23,7 @@ Nama foldernya mengikuti mesin yang sudah jalan (bahasa Indonesia, dan kodenya s
 | `style/camera-and-editing` | `panduan/3-SUTRADARA.md`, `panduan/5-SAMBUNGAN-DAN-AKSI.md` | Kamera dan sambungan tidak bisa dipisah dari letak orang |
 | `style/world-building`, `characters-and-acting` | `panduan/4-MEMBANGUN-ADEGAN.md` | Digabung supaya dikerjakan berurutan |
 | `style/audio-and-voice`, `subtitles` | `panduan/9-SUARA-DAN-TEKS.md` | |
+| Directing per genre | `panduan/11-DIRECTING-PER-GENRE.md`, data di `alat/_genre.mjs` | Prinsip dan rentang, bukan preset |
 | `style/quality-gates` | `panduan/10-RENDER-DAN-MUTU.md`, dijalankan oleh `alat/periksa.mjs`, `alat/matriks.mjs`, `alat/serah.mjs` | |
 | `engine/`, `primitives/` | `mesin/` | Bahan, rig, lampu, dan partikel saling memakai; dipisah menurut subfolder |
 | `tools/doctor`, `preview`, `stills`, `animatic`, `render`, `qc` | `alat/doktor.mjs`, `alat/lihat.mjs`, `alat/periksa.mjs`, `alat/pratinjau.mjs`, `alat/film.mjs`, `alat/serah.mjs` | |
@@ -50,7 +51,7 @@ Jenis: panduan.
 
 ## Panduan
 
-Jenis: panduan. Dibaca berurutan; 7 sampai 10 dibuka saat dibutuhkan.
+Jenis: panduan. Dibaca berurutan; 7 sampai 10 dan bagian per genre di 11 dibuka saat dibutuhkan.
 
 | Berkas | Fungsi dan alasannya | Kapan | Masuk → keluar | Status |
 |---|---|---|---|---|
@@ -64,6 +65,7 @@ Jenis: panduan. Dibaca berurutan; 7 sampai 10 dibuka saat dibutuhkan.
 | `panduan/8-MEMPERLUAS-MESIN.md` | Membangun kemampuan baru tanpa merusak mutu | Saat mesin belum mampu | — | Referensi |
 | `panduan/9-SUARA-DAN-TEKS.md` | Memilih suara, urutan keras, teks layar | Gerbang 4 | — | Referensi |
 | `panduan/10-RENDER-DAN-MUTU.md` | Render, GitHub Actions, gerbang mutu, masalah umum | Gerbang 3 sampai 5 | — | Referensi |
+| `panduan/11-DIRECTING-PER-GENRE.md` | Dua belas aspek penyutradaraan untuk 14 genre: prinsip, pertanyaan, janji, patokan terukur | Bagian atas saat pemanasan; satu genre di gerbang 2 | ditulis dari `alat/_genre.mjs` | Referensi |
 
 ## Acuan
 
@@ -89,6 +91,11 @@ Jenis: alat dan pengujian. Dijalankan dari folder utama. Perlu Node; sebagian me
 | `alat/baru.mjs` | Memulai episode dari naskah | Gerbang 2 | naskah → `cerita/<id>/` | Kunci |
 | `alat/periksa.mjs` | Pemeriksa naskah, gerak, sambungan, teks, gambar | Gerbang 2 sampai 4 | cerita → `lembar.png`, `sambungan.png`, laporan | Kunci |
 | `alat/matriks.mjs` | Membuktikan tiap baris naskah punya gambar | Gerbang 2 sampai 4 | cerita → `matriks.json`, lembar bukti | Kunci |
+| `alat/arahan.mjs` | Prinsip, pertanyaan, dan patokan satu genre; atau arahan sebuah cerita | Gerbang 2; saat genrenya tidak terasa | nama genre → teks | Kunci |
+| `alat/keadaan.mjs` | Tahap yang sudah terbukti dan perintah berikutnya | Awal sesi; sesudah terputus | cerita → teks, `keadaan.json` | Kunci |
+| `alat/penilai.mjs` | Lembar tanpa teks untuk penilai yang belum membaca naskah | Gerbang 3 dan 4 | cerita → lembar, `pertanyaan.txt`; `penilai.json` → lulus atau tidak | Kunci |
+| `alat/setuju.mjs` | Mencatat persetujuan pengguna untuk versi yang persis itu | Gerbang 4 | kutipan → `bukti.json` | Kunci |
+| `alat/bersih.mjs` | Menghapus gambar sementara; final tidak disentuh | Saat ruang penuh | → ruang kosong | Kunci |
 | `alat/lihat.mjs` | Still satu tokoh, tempat, atau shot | Gerbang 3 | cerita → PNG | Kunci |
 | `alat/denah.mjs` | Jalur orang dan kamera dari atas, tanpa 3D | Gerbang 3 | cerita → PNG | Kunci |
 | `alat/denah.py` | Menggambar denahnya | Dipanggil `denah` | — | Kunci |
@@ -109,6 +116,10 @@ Jenis: alat. Dipanggil oleh perintah di atas; tidak dijalankan langsung.
 | `alat/_sambung.mjs` | Memeriksa potongan antar-shot | — | — | Kunci |
 | `alat/_suasana.mjs` | Memeriksa isian suara dan ruang | — | — | Kunci |
 | `alat/_teks.mjs` | Frasa, letak teks, dan sidik gambar | — | — | Kunci |
+| `alat/_genre.mjs` | Data 14 genre, pemeriksa arahan, dan pengukurnya | — | — | Kunci |
+| `alat/_gerak.mjs` | Mengukur kaki meluncur, putaran, kecepatan, kedip, rayapan tangan | — | — | Kunci |
+| `alat/_temuan.mjs` | Memilah `TAHAN`, `PERHATIAN`, dan yang dijawab lewat `abaikan` | — | — | Kunci |
+| `alat/_bukti.mjs` | Aturan gerbang final | — | — | Kunci |
 | `alat/_matriks.mjs` | Aturan matriks | — | — | Kunci |
 | `alat/_kode.mjs` | Angka bukti di gambar | — | — | Kunci |
 | `alat/_dokumen.mjs` | Memeriksa tautan dan perintah di dokumen | — | — | Kunci |
@@ -150,7 +161,7 @@ Jenis: mesin. Rig dasar tanpa identitas; orangnya ditulis di `tokoh.js`.
 | `mesin/boneka/mulut.js` | Bentuk mulut | — | — | Pakai |
 | `mesin/boneka/ekspresi.js` | Sembilan ekspresi bernama; katalog awal | Contoh angka untuk `raut` | — | Perluas |
 | `mesin/boneka/busana.js` | Baju, lengan, kerah, kain lepas | — | — | Perluas |
-| `mesin/boneka/kain.js` | Kain pinggang | — | — | Pakai |
+| `mesin/boneka/kain.js` | Kain pinggang, rok, gaun, dan mantel panjang yang ikut kaki | — | — | Pakai |
 
 ## Mesin: gambar
 
@@ -168,6 +179,7 @@ Jenis: mesin (bahan, shader, cahaya, partikel).
 | `mesin/gambar/accum.js` | Bayangan lembut, kabur lensa, kabur gerak | — | — | Pakai |
 | `mesin/gambar/hemat.js` | Mempercepat tanpa mengubah hasil | — | — | Kunci |
 | `mesin/gambar/bingkai.js` | Mengukur muka dan penghalang untuk pemeriksa | — | — | Kunci |
+| `mesin/gambar/tembus.js` | Mencari badan, tangan, dan benda yang saling tembus | — | — | Kunci |
 | `mesin/gambar/letak.js` | Letak muka dan tangan di layar untuk teks | — | — | Kunci |
 | `mesin/gambar/derau.js` | Derau untuk shader | — | — | Pakai |
 
@@ -218,14 +230,14 @@ Jenis: hasil kerja Muse.
 
 ## Dibuat saat bekerja
 
-`cerita/<id>/` berisi `naskah.txt`, `cerita.json`, `tokoh.js`, `dunia.js`, `adegan/`, `shot/`, `matriks.json`, `suara/`, dan bila perlu `bunyi.py` dan `bunyi-kata.json`. `out/<id>/` berisi gambar dan video; boleh dihapus, akan dibuat lagi. Simpan `cerita/` dan `mesin/tambahan/`.
+`cerita/<id>/` berisi `naskah.txt`, `cerita.json`, `tokoh.js`, `dunia.js`, `adegan/`, `shot/`, `matriks.json`, `penilai.json`, `bukti.json`, `keadaan.json`, `suara/`, dan bila perlu `bunyi.py` dan `bunyi-kata.json`. `out/<id>/` berisi gambar dan video; boleh dihapus, akan dibuat lagi. Simpan `cerita/` dan `mesin/tambahan/`.
 
 ## Sengaja tidak disertakan
 
 | Yang tidak ada | Alasannya |
 |---|---|
 | Episode, adegan, tokoh, atau tempat contoh yang lengkap | Pernah disertakan, dan akibatnya naskah baru dipaksa masuk ke adegan lama |
-| Preset kamera, blocking, dan daftar gerak kamera | Kamera harus berasal dari naskah. Hanya titik mulai jarak dan lensa di `panduan/4-MEMBANGUN-ADEGAN.md` |
+| Preset kamera, blocking, dan daftar gerak kamera, juga per genre | Kamera harus berasal dari naskah; genre hanya memberi prinsip dan rentang. Hanya titik mulai jarak dan lensa di `panduan/4-MEMBANGUN-ADEGAN.md` |
 | Lembar tokoh dan palet jadi | Tiap cerita punya tokoh dan paletnya sendiri; dibuat Muse dengan `alat/lihat.mjs` |
 | Contoh video dan animatic | Besar, dan akan ditiru urutannya |
 | Rekaman suara dan musik | Tergantung tokoh dan izin; dipasang per episode |

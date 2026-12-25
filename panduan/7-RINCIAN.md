@@ -34,6 +34,7 @@ busana: { baju: { tenun: 'rajut', benang: 0.006, longgar: 1.2, kerah: 'lipat', m
 
 - `kerah`: `bulat` (bawaan), `tegak`, `lipat`, `tanpa`. `manset: 0` tanpa manset. `longgar` 0 licin, 1 biasa, 1,5 kebesaran.
 - `celana.panjang`: bagian betis yang tertutup, 0,5–0,9.
+- `kain: { panjang, mekar }`: rok, gaun, sarung, atau mantel panjang. `panjang` 0 hanya pinggang (bawaan), 0,5 kira-kira selutut, 1 dekat mata kaki. `mekar` 0 lurus, 0,45 lebar. Kainnya terdorong paha dan betis saat berjalan dan jatuh dari lutut saat duduk. Pakai ini, bukan rok dari `hias`, karena yang di `hias` tidak tahu letak kaki. Mantel terbuka di depan belum ada; bangun sendiri bila perlu.
 
 Bentuk muka, di dalam `bentuk`. Beri tiap tokoh kombinasi berbeda supaya dikenali dari siluetnya:
 
@@ -59,7 +60,25 @@ Di `hias`: `kain({ titik, warna, ... })`; di `dunia.js` dan shot: `A.kain({ titi
 
 Bila kain tampak dari sisi dalamnya saja, balik arah `u`. Kain di `hias` dan keliman baju ikut gerak tubuh dengan sendirinya, ditambah isian `angin` tokoh. Untuk mengaturnya sendiri: `mentah: (P) => ({ ...P, ayunKain: [x, y, z] })`, geseran ujung kain dalam meter di ruang tokoh (0,05 pelan, 0,15 angin kencang). Kain di dunia: `tirai.atur({ ayun: [x, y, z], t })` di dalam `set(t)`.
 
-`luar` hanya menghindari badan dan bukan lengan, kaki, atau benda lain.
+`luar` hanya menghindari badan dan bukan lengan, kaki, atau benda lain. Syal, kerah, rompi, dan celemek wajib memakainya. Sesudah dipasang, lihat dari depan, samping, dan sambil membungkuk; pemeriksa tembus **tidak** menghitung hiasan.
+
+## Ukuran benda genggam
+
+Kepala boneka besar, tangannya kecil. Ukuran nyata biasanya sudah pas; yang dibesarkan harus punya alasan dari cerita dan tetap di bawah setengah tinggi kepala pemiliknya.
+
+| Benda | Kira-kira |
+|---|---|
+| Kunci | 6 sampai 9 cm |
+| Cangkir, gelas | 8 sampai 11 cm |
+| Buku, bingkai foto | 15 sampai 24 cm |
+| Senter, botol, palu | 18 sampai 28 cm |
+| Sepatu | 26 sampai 30 cm |
+
+Benda kecil yang menentukan cerita dibuat terbaca dengan **mendekatkan kamera**, bukan membesarkan bendanya.
+
+## Jejak, noda, dan gambar tempel
+
+Buat sebagai bidang tipis 2 sampai 3 mm di atas permukaannya, bukan gumpalan. Bahannya kusam (`rough` 0,9 ke atas). Bila berkedip atau belang karena sebidang dengan lantai: `m.polygonOffset = true; m.polygonOffsetFactor = -2;` pada bahannya. Noda yang luas lebih baik lewat `rinci`.
 
 ## Cahaya di dalam adegan (dunia.js)
 

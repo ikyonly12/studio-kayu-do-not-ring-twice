@@ -8,6 +8,8 @@ Bagian terpenting di paket ini. Setiap cerita mendapat tempat, benda, tokoh, let
 
 ## Urutan
 
+Sebelum langkah 1, `genre` dan `arahan` di `cerita.json` sudah terisi (`11-DIRECTING-PER-GENRE.md`). Tiap langkah di bawah membuka lagi aspek yang bersangkutan: set membaca `bahan`, blocking membaca `blocking`, dan seterusnya.
+
 Kerjakan berurutan. Tiap langkah ada gambar yang harus dibuka sebelum lanjut.
 
 ### 1. Dari kalimat ke kebutuhan
@@ -48,10 +50,10 @@ Lihat: `node alat/lihat.mjs --cerita <id> --tokoh <id>`.
 
 - Tulis satu berkas `adegan/<id>.js` untuk semua shot di tempat dan waktu yang sama. Letak orang hanya ditulis di sana.
 - Layar tegak sempit: susun orang **depan dan belakang**, bukan berjajar. Dua orang berjajar hanya muat bila jaraknya di bawah 0,9 m.
-- Jarak adalah cerita: 0,6 m akrab atau mengancam, 1,2 m berbicara, di atas 2,5 m asing.
+- Jarak adalah cerita: 0,6 m akrab atau mengancam, 1,2 m berbicara, di atas 2,5 m asing. Kepala boneka lebar: dua orang yang berhadapan di bawah 0,55 m kepalanya saling masuk, kecuali yang satu miring atau menunduk.
 - Seseorang berpindah tempat karena menginginkan sesuatu. Kalau tidak, biarkan ia diam.
 
-Lihat: `node alat/denah.mjs --cerita <id>`.
+Lihat: `node alat/denah.mjs --cerita <id>`. Kotak cokelat adalah perabot, lingkaran di sekeliling orang adalah ruang badannya (0,28 m). Ia menulis `DEKAT` bila jalurnya masuk atau menyerempet perabot. Sesudah shotnya jadi, `lihat --shot <id> --strip` memperlihatkan geraknya enam gambar per detik; pakai untuk shot yang paling banyak geraknya.
 
 ### 7. Akting
 
@@ -106,7 +108,9 @@ Napas, kedip, dan tumpuan sudah otomatis. Tambahkan **satu atau dua** gerak keci
 | Datar | Cahaya dari depan; latar seterang tokohnya | `kunci: { sisi: 0.9 }`, tambah `tepi`, gelapkan latar |
 | Kaku | Simetris, menatap lurus, hanya muka yang berubah | Geser tumpuan, `condong` kecil, dua tangan berbeda, mata lebih dulu |
 | Melayang | Lantai tidak di y = 0; benda tidak menyentuh alasnya | Samakan tinggi alas; lihat dari rendah |
-| Menembus benda | `ke` di dalam benda; duduk dengan `tinggi` salah | `ke` = titik permukaan, `tebal` = setengah tebal benda; ukur dudukannya |
+| Menembus benda | `ke` di dalam benda; duduk dengan `tinggi` salah; pintu mengayun ke arah orangnya | `ke` = titik permukaan, `tebal` = setengah tebal benda; ukur dudukannya; balik arah pintunya. `periksa` menyebut bagian badan, benda, dan titiknya |
+| Benda dekapan tertinggal atau masuk badan | Tangan menuju titik dunia, badannya bergerak | `dariBadan(akar, { ke, jari, telapak })` |
+| Kaki meluncur | Badan digeser tanpa langkah | `jalan`, `putar`, atau `rangkai`; jangan mengubah `akar` di `mentah` |
 | Fasad | Hanya ada satu dinding | Lihat dari kamera balik, lengkapi sisi yang terlihat |
 | Kosong | Kurang tindakan atau beda terang | Tambah pekerjaan untuk tangan sebelum menambah barang |
 | Tangan tidak sampai | Lebih jauh dari panjang lengan | Dekatkan orangnya; pesan galatnya menyebut angkanya |
@@ -119,7 +123,7 @@ Napas, kedip, dan tumpuan sudah otomatis. Tambahkan **satu atau dua** gerak keci
 
 ```js
 // berkas: dunia.js
-export const contoh_poros = [0.66, 0.9, -0.12], contoh_gagang = (k) => { const a = -0.2 + 0.75 * k; return [contoh_poros[0] - 0.3 * Math.sin(a), contoh_poros[1] + 0.3 * Math.cos(a), contoh_poros[2]]; };
+export const contoh_poros = [0.66, 0.66, -0.04], contoh_gagang = (k) => { const a = -0.2 + 0.75 * k; return [contoh_poros[0] - 0.3 * Math.sin(a), contoh_poros[1] + 0.3 * Math.cos(a), contoh_poros[2]]; };
 export default {
   contoh_ruang: (A) => {
     const { THREE, mesh, bahan, kotak, tabung } = A, root = new THREE.Group();
@@ -128,7 +132,7 @@ export default {
     mesh(kotak(4, 0.1, 5, 0.01), lantai, root, [0, -0.05, 0.5]);
     mesh(kotak(4, 3, 0.1, 0.01), papan, root, [0, 1.5, -2.05]);                                    // dinding belakang
     for (const x of [-2.05, 2.05]) mesh(kotak(0.1, 3, 5, 0.01), papan, root, [x, 1.5, 0.5]);        // dinding samping: ruang utuh, bukan fasad
-    mesh(kotak(0.3, 0.9, 0.34, 0.03), bahan('#7a3f32', { wear: 0.35 }), root, [contoh_poros[0], 0.45, contoh_poros[2]]);
+    mesh(kotak(0.3, 0.66, 0.34, 0.03), bahan('#7a3f32', { wear: 0.35 }), root, [contoh_poros[0], 0.33, contoh_poros[2]]);
     const tuas = new THREE.Group(); tuas.position.set(...contoh_poros); root.add(tuas);             // poros di engselnya
     mesh(tabung([[0, 0, 0], [0, 0.26, 0]], 0.014), bahan('#3b3f45', { jenis: 'polos', metal: 0.7, rough: 0.4 }), tuas);
     mesh(new THREE.SphereGeometry(0.035, 24, 16), bahan('#c79a6b', { cat: 0 }), tuas, [0, 0.3, 0]);
@@ -170,7 +174,7 @@ export default ({ berdiri, halus }) => {
       tokoh: { contoh_orang: {
         tubuh: badan, lihat: [[0, [1.6, 1.5, 1.2]], [0.25, contoh_gagang(0)], [2, [1.1, 2.2, 0.8]]],
         muka: [[0, 'netral'], [0.3, 'curiga', 0.3], [2.1, 'kaget', 0.15]], condong: [0.1 * raih - 0.14 * tarik, 0, 0],
-        kanan: { ke, jari: [1, 0.05, -0.15], telapak: [0.1, -1, 0.1], genggam: 0.85, tebal: 0.035, k: raih },
+        kanan: { ke, jari: [1, 0.05, -0.15], telapak: [0.1, -1, 0.1], genggam: 0.85, tebal: 0.055, k: raih },
       } },
       dunia: { tuas: tarik }, cahaya: { lampu: { contoh_bohlam: 1 - 0.85 * halus((t - 1.85) / 0.15) } },
     };

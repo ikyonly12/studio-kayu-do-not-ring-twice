@@ -15,7 +15,7 @@ export function berucap(P, ucapan, rig, t, { k = 1.35, kepala = 1 } = {}) {
   const a = tekanan(ucapan, rig, t), kuat = 0.8 + 0.35 * (k - 1), A = P.alis ?? [[P.browL ?? 0, 0.12 * (P.browL ?? 0)], [P.browR ?? 0, 0.16 * (P.browR ?? 0)]], b = P.buka ?? [P.wide ?? 1, P.wide ?? 1];
   // Alis meneruskan emosi yang sudah ada: yang mengerut makin mengerut, yang lain terangkat
   const alis = A.map(([n, r]) => (r < -0.08 ? [n - 0.45 * a * kuat, r - 0.12 * a * kuat] : [n + 0.6 * a * kuat, r]));
-  return { ucap: u, P: { ...P, mulut: ucapkan(P.mulut, P.mouth ?? 0, u), alis, buka: b.map((x) => x + 0.09 * a * kuat), pipi: a, pitch: (P.pitch ?? 0) + 0.05 * a * kuat * kepala } };
+  return { ucap: u, P: { ...P, mulut: ucapkan(P.mulut, P.mouth ?? 0, u), alis, buka: b.map((x) => x + 0.09 * a * kuat), pipi: a, pitch: (P.pitch ?? 0) + 0.018 * a * kuat * kepala } };
 }
 const hurufKata = (s) => s.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 // Perkiraan waktu tiap kata di sebuah ucapan, dibagi menurut panjang hurufnya: [{ kata, a, b }] detik dari awal ucapan

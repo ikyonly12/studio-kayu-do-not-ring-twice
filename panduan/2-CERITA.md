@@ -11,7 +11,8 @@ Berisi cara kerja cerita pendek, bukan cerita jadi. Peristiwa, tokoh, benda, dan
 Lalu:
 1. Tentukan **satu genre utama** dari naskahnya. Pengguna tidak perlu memilih dari daftar.
 2. Baca bagian "Semua genre" dan **hanya satu** bagian genre itu. Genre lain diabaikan.
-3. Jawab "Uji naskah" di bawah, dengan bukti dari naskahnya.
+3. Ubah pilihan itu menjadi keputusan gambar, gerak, dan bunyi: `11-DIRECTING-PER-GENRE.md`. Bagian di berkas ini soal **ceritanya**; berkas itu soal **penyutradaraannya**.
+4. Jawab "Uji naskah" di bawah, dengan bukti dari naskahnya.
 
 Bila catatan pengguna berbeda dengan panduan ini, catatan pengguna yang berlaku.
 

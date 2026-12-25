@@ -50,6 +50,15 @@ Mulai dari `db` -12 untuk bunyi kejadian, -26 untuk suasana, -24 untuk musik. `s
 - **Foley:** langkah, sentuhan, dan duduk sudah berbunyi sendiri. Tulis sendiri hanya bunyi benda dalam cerita.
 - **Musik:** tidak disertakan. Pasang sebagai `latar` dengan `berkas` milik pengguna yang izinnya jelas. Hening sering lebih kuat.
 
+## Bunyi mengikuti genrenya
+
+Bukan daftar bunyi, melainkan apa yang **berubah** pada bunyinya. Tulis di `arahan.bunyi`, lalu kerjakan:
+
+- Apa yang hilang, dan pada shot mana? Hilangnya bunyi biasa lebih kuat daripada bunyi baru. Pakai `hening`.
+- Bunyi atau suara mana yang mendahului gambarnya? `di` negatif atau `lewat`.
+- Seberapa ramai? Komedi memberi satu bunyi jelas untuk satu lelucon; horor mengurangi; aksi menebalkan hanya di benturannya.
+- Teks: pada shot tunggu dan payoff, sering lebih baik tidak ada kata sama sekali.
+
 ## Suara di dalam dunia cerita
 
 | Keadaan | Cara |

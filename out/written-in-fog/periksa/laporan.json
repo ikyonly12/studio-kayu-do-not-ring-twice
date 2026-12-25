@@ -1,0 +1,190 @@
+{
+ "lulus": true,
+ "sidik": "d44e556454f53421",
+ "alat": "c5e4d01dae3af2d0",
+ "tahan": [],
+ "perhatian": [],
+ "dijawab": [
+  {
+   "jenis": "muka-mepet",
+   "shot": "s14",
+   "teks": "shot s14: muka june mepet tepi bingkai 33% waktu terlihat.",
+   "tadinya": "PERHATIAN",
+   "alasan": "kepang June menyentuh tepi kanan sesaat di awal shot sementara mukanya utuh terbaca di balik kaca"
+  },
+  {
+   "jenis": "muka-terhalang",
+   "shot": "s16",
+   "teks": "shot s16: benda melintang di depan muka june (terburuk 0.00 dtk, menutup 22% muka, 16% shot).",
+   "tadinya": "PERHATIAN",
+   "alasan": "muka June tertutup sesaat di awal shot sebelum barisnya lalu terbaca utuh di balik kaca"
+  },
+  {
+   "jenis": "muka-terhalang",
+   "shot": "s17",
+   "teks": "shot s17: kafe melintang di depan muka theo (terburuk 0.17 dtk, menutup 47% muka, 14% shot).",
+   "tadinya": "PERHATIAN",
+   "alasan": "muka Theo tertutup bingkai kafe sesaat di awal shot lalu terbaca utuh di panel pintu"
+  },
+  {
+   "jenis": "putar-cepat",
+   "shot": "s17",
+   "teks": "shot s17: june berputar 172 derajat per detik di 2,33 dtk; badan biasa sekitar 100. Beri waktu lebih lama, atau kurangi sudutnya.",
+   "tadinya": "PERHATIAN",
+   "alasan": "June berputar di koridor sempit menuju kursi meja sesudah membuka pintu untuk Theo"
+  },
+  {
+   "jenis": "tangan-merayap",
+   "shot": "s01",
+   "teks": "shot s01: june tangan kanan merayap pelan 2,96 dtk mulai 2,25 dtk, seperti ditarik benang. Pakai A.jadwalTangan supaya ia diam sampai saatnya; bila memang gerak pelan yang disengaja, tulis alasannya.",
+   "tadinya": "PERHATIAN",
+   "alasan": "telapak June bergerak perlahan lalu menetap menekan kaca sampai ia berkata pergi"
+  },
+  {
+   "jenis": "putar-cepat",
+   "shot": "s18",
+   "teks": "shot s18: theo berputar 157 derajat per detik di 1,25 dtk; badan biasa sekitar 100. Beri waktu lebih lama, atau kurangi sudutnya.",
+   "tadinya": "PERHATIAN",
+   "alasan": "Theo berputar menghadap June ketika tiba di sisi meja kafe"
+  },
+  {
+   "jenis": "tangan-merayap",
+   "shot": "s10",
+   "teks": "shot s10: theo tangan kiri merayap pelan 2,21 dtk mulai 3,42 dtk, seperti ditarik benang. Pakai A.jadwalTangan supaya ia diam sampai saatnya; bila memang gerak pelan yang disengaja, tulis alasannya.",
+   "tadinya": "PERHATIAN",
+   "alasan": "tangan kiri Theo mendekat perlahan menuju telapak June di balik kaca jendela"
+  },
+  {
+   "jenis": "garis",
+   "shot": "s02",
+   "teks": "sambungan s01 ke s02: kamera menyeberang garis june-theo; kiri dan kanan mereka tertukar di layar. Pindahkan kamera ke sisi yang sama, atau perlihatkan ia menyeberang.",
+   "tadinya": "PERHATIAN",
+   "alasan": "potongan balik memperlihatkan wajah Theo membaca Stay dari dalam kafe stasiun"
+  },
+  {
+   "jenis": "potongan-kembar",
+   "shot": "s12",
+   "teks": "sambungan s11 ke s12: gambarnya hampir sama (arah kamera beda 18 derajat, ukuran theo x1,06). Ubah sudut lebih dari 30 derajat, ubah besar bidikan dengan jelas, atau jangan dipotong.",
+   "tadinya": "PERHATIAN",
+   "alasan": "potongan dari telapak di kaca ke pengakuan June menjaga sisi layar dan arah tatapan yang sama"
+  }
+ ],
+ "genre": {
+  "utama": "romantis",
+  "alasan": "Because you write. Because you answer. I made yours at eleven."
+ },
+ "ukuran": [
+  {
+   "ukuran": "dekat",
+   "nama": "waktu dengan muka besar di layar",
+   "nilai": "32%",
+   "rentang": "25% sampai 75%",
+   "cocok": true
+  },
+  {
+   "ukuran": "skala",
+   "nama": "jenis ukuran bidikan",
+   "nilai": "3",
+   "rentang": "sedikitnya 3",
+   "cocok": true
+  },
+  {
+   "ukuran": "lensa",
+   "nama": "jarak lensa terlebar dan tersempit (derajat)",
+   "nilai": "40,5",
+   "rentang": "sedikitnya 10",
+   "cocok": true
+  },
+  {
+   "ukuran": "kamera",
+   "nama": "waktu dengan kamera bergerak",
+   "nilai": "51%",
+   "rentang": "5% sampai 55%",
+   "cocok": true
+  },
+  {
+   "ukuran": "diam",
+   "nama": "waktu badan semua orang tenang",
+   "nilai": "56%",
+   "rentang": "35% sampai 85%",
+   "cocok": true
+  },
+  {
+   "ukuran": "terang",
+   "nama": "terang rata-rata (0 hitam, 1 putih)",
+   "nilai": "0,34",
+   "rentang": "0,18 sampai 0,5",
+   "cocok": true
+  },
+  {
+   "ukuran": "gelap",
+   "nama": "bagian gambar yang gelap",
+   "nilai": "5%",
+   "rentang": "3% sampai 50%",
+   "cocok": true
+  },
+  {
+   "ukuran": "kontras",
+   "nama": "beda bagian terang dan gelap",
+   "nilai": "0,49",
+   "rentang": "0,14 sampai 1",
+   "cocok": true
+  },
+  {
+   "ukuran": "hening",
+   "nama": "bagian video tanpa ucapan",
+   "nilai": "40%",
+   "rentang": "35% sampai 75%",
+   "cocok": true
+  },
+  {
+   "ukuran": "shotHening",
+   "nama": "shot tanpa ucapan per menit",
+   "nilai": "3,48",
+   "rentang": "sedikitnya 3",
+   "cocok": true
+  },
+  {
+   "ukuran": "narator",
+   "nama": "bagian ucapan yang dibawa narator",
+   "nilai": "20%",
+   "rentang": "0% sampai 40%",
+   "cocok": true
+  },
+  {
+   "ukuran": "shot",
+   "nama": "panjang shot tengah (dtk)",
+   "nilai": "3,88",
+   "rentang": "1,8 sampai 4,6",
+   "cocok": true
+  },
+  {
+   "ukuran": "ragamShot",
+   "nama": "shot terpanjang dibagi terpendek",
+   "nilai": "2,78",
+   "rentang": "sedikitnya 1,8",
+   "cocok": true
+  },
+  {
+   "ukuran": "senyap",
+   "nama": "hening yang dirancang (jumlah)",
+   "nilai": "1",
+   "rentang": "sedikitnya 0",
+   "cocok": true
+  },
+  {
+   "ukuran": "mendahului",
+   "nama": "bunyi atau suara yang mendahului gambarnya (jumlah)",
+   "nilai": "0",
+   "rentang": "sedikitnya 0",
+   "cocok": true
+  },
+  {
+   "ukuran": "akhir",
+   "nama": "detik tanpa kata di ujung video",
+   "nilai": "2,82",
+   "rentang": "sedikitnya 1,2",
+   "cocok": true
+  }
+ ]
+}

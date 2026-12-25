@@ -11,6 +11,8 @@ Bentuk setiap berkas dan arti setiap isian. Cara berpikir dan urutannya ada di `
 | `adegan/<id>.js` | Siapa di mana dan berbuat apa, untuk semua shot di tempat dan waktu yang sama |
 | `shot/<id>.js` | Satu berkas per shot: kamera melihat dari mana |
 | `matriks.json` | Bukti gambar tiap baris naskah. Dibuat oleh `alat/matriks.mjs` |
+| `penilai.json` | Jawaban penilai yang belum membaca naskah. Pertanyaannya dari `alat/penilai.mjs` |
+| `bukti.json`, `keadaan.json` | Ditulis alat. Jangan diubah dengan tangan |
 | `bunyi.py` | Bunyi khas cerita ini (bila perlu) |
 | `bunyi-kata.json` | Bunyi setiap kata untuk gerak mulut; tidak perlu untuk bahasa Indonesia |
 
@@ -29,7 +31,9 @@ Bentuknya (isi dalam kurung siku diganti):
  "tempat": [{ "id": "<id>", "bukti": "<kutipan naskah>" }],
  "suara": { "<id tokoh>": { "gender": "perempuan" } },
  "ucapan": [{ "id": "l01", "siapa": "narator atau id tokoh", "teks": "<kata persis dari naskah>" }],
- "shot": [{ "id": "s01", "tempat": "<id>", "tokoh": ["<id>"], "kutipan": ["<bagian naskah yang diperlihatkan>"], "sebab": "<kenapa penonton harus melihat ini sekarang>", "ucapan": ["l01"] }]
+ "genre": { "utama": "<nama dari alat/arahan.mjs>", "alasan": "<kalimat naskah yang membuatnya genre ini>" },
+ "arahan": { "...": "dua belas aspek, janji, tahu, palet: bentuknya di 11-DIRECTING-PER-GENRE.md" },
+ "shot": [{ "id": "s01", "peran": ["hook"], "tempat": "<id>", "tokoh": ["<id>"], "kutipan": ["<bagian naskah yang diperlihatkan>"], "sebab": "<kenapa penonton harus melihat ini sekarang>", "ucapan": ["l01"] }]
 }
 ```
 
@@ -37,7 +41,9 @@ Bentuknya (isi dalam kurung siku diganti):
 - Semua kalimat naskah harus muncul di `kutipan` atau `teks`. Bila ada yang sengaja dibuang: `"dilewati": [{ "kutipan": "...", "alasan": "..." }]`, dan beri tahu pengguna.
 - Kalimat yang tidak ada di naskah memerlukan `"tambahan": "<alasan>"`, dan pengguna harus diberi tahu.
 - Panjang shot mengikuti ucapannya. Atur dengan `{ "id": "l01", "di": 0.6, "jeda": 0.2 }`, `jedaAwal`, `jedaAkhir`, atau `lama`. Shot tanpa ucapan wajib punya `lama`.
-- Pengecualian pemeriksa, masing-masing berisi alasan: `mukaTertutup`, `gelap`, `diam`, `lompat`.
+- `genre`, `arahan`, dan `peran` wajib. Isinya di `11-DIRECTING-PER-GENRE.md`.
+- Pengecualian pemeriksa, masing-masing berisi alasan: `mukaTertutup`, `gelap`, `diam`, `lompat`. Temuan lain dijawab lewat `abaikan`; caranya di `10-RENDER-DAN-MUTU.md`.
+- Hening yang dirancang: `"hening": [{ "shot": "s05", "di": 1.2, "lama": 0.8 }]`. Semua bunyi lain turun, bukan hanya musiknya.
 - Bila pengguna menentukan panjang atau detik kejadian: `"panjang": [60, 70]` dan `"saat": [{ "apa": "<kejadian>", "detik": 45, "shot": "s09", "di": 0 }]`. `di` dihitung dari awal shot itu. Yang meleset lebih dari 0,1 detik ditolak. `periksa.mjs --naskah-saja` menampilkan detik mulai setiap shot.
 - Ucapan yang terputus oleh kejadian: `"putus": 1.9` (detik di shot itu), nama bunyi, atau id ucapan lain. Mulut dan teksnya ikut berhenti. Bila putusnya di potongan shot, jadikan ucapan terakhir di shotnya, beri `"jedaAkhir": 0`, dan samakan `putus` dengan akhir shot.
 - Gema ruangan (`ruang`), keheningan (`hening`), suara lewat radio atau telepon (`saring`), dan bunyi langkah otomatis (`bunyiGerak`): lihat `7-RINCIAN.md`.
@@ -127,7 +133,7 @@ Isian `tokoh.<id>` tiap saat:
 | `lihat` | Titik `[x, y, z]`, id tokoh lain, atau urutan `[[0, 'a'], [1.2, [x, y, z]]]`. Mata bergerak lebih dulu, kepala menyusul |
 | `muka` | Nama ekspresi atau urutan `[[0, 'netral'], [0.8, 'takut', 0.3]]` (waktu, nama, lama peralihan). Nama: `netral senang curiga kaget takut lega tertawa marah sakit` |
 | `raut` | Emosi lain, dengan angka sendiri: `alis: [[naik, putar], [naik, putar]]`, `buka: [kanan, kiri]`, `sipit`, `mulut: { c, w, miring, ... }`. `putar` positif cemas, negatif marah; `c` negatif menurunkan ujung bibir |
-| `kanan`, `kiri` | Tangan tokoh itu: `{ ke: [x, y, z], jari: arah, telapak: arah, genggam: 0–1, tebal, k: 0–1 }`. `k` memindahkan tangan dari samping badan ke sasaran |
+| `kanan`, `kiri` | Tangan tokoh itu. Beberapa pekerjaan berurutan: `const kanan = jadwalTangan([{ mulai, tiba, lepas?, ke, jari, telapak, genggam? }, ...])` di luar `(t)`, lalu `kanan: kanan(t)`. Memeluk atau mendekap benda ke badan: `dariBadan(akar, { ke, jari, telapak })`, titiknya relatif badan sehingga ikut saat ia berjalan atau berputar. Isi satu sasaran: `{ ke: [x, y, z], jari: arah, telapak: arah, genggam: 0–1, tebal, k: 0–1 }`. `k` memindahkan tangan dari samping badan ke sasaran |
 | `tangan: 'paha'` | Tangan di paha saat duduk |
 | `condong`, `puntir`, `miring`, `angguk`, `bahu` | Badan `[depan, putar, samping]`, puntiran, miring kepala, angguk, bahu naik |
 | `keras` | Lebar mulut: 1,35 biasa, 2 berteriak |
@@ -196,14 +202,19 @@ Sebelum ada rekaman, waktu ucapan dikira-kira dari jumlah katanya dan mulut hany
     node alat/lihat.mjs --cerita <id> --tokoh <id>
     node alat/lihat.mjs --cerita <id> --tempat <id> --kamera "0,1.6,6;0,1,0"
     node alat/lihat.mjs --cerita <id> --shot s01 --di 0,1.2
+    node alat/lihat.mjs --cerita <id> --shot s01 --strip [1.5]
+    node alat/arahan.mjs --genre <nama>
+    node alat/keadaan.mjs --cerita <id>
     node alat/denah.mjs --cerita <id> [--adegan <id>]
     node alat/periksa.mjs --cerita <id> [--naskah-saja] [--shot s01,s02]
     node alat/pratinjau.mjs --cerita <id> [--shot s01,s02] [--tanpa-teks]
     node alat/film.mjs --cerita <id> --mutu draf
     node alat/matriks.mjs --cerita <id>
-    node alat/film.mjs --cerita <id> --mutu final --disetujui "<kutipan pengguna>" [--menit 4]
+    node alat/penilai.mjs --cerita <id>
+    node alat/setuju.mjs --cerita <id> --kutipan "<kata pengguna>"
+    node alat/film.mjs --cerita <id> --mutu final [--menit 4]
     node alat/serah.mjs --cerita <id>
 
 `pratinjau` menahan beberapa gambar kecil per shot sepanjang waktu aslinya, lengkap dengan suara, teks, dan nomor shot. Untuk menilai urutan, tempo, dan teks; geraknya memang patah-patah. `film` memilih sendiri jumlah proses tercepat; `--ukur` mengukur ulang.
 
-Arti pesan pemeriksa ada di pesannya sendiri. `TAHAN` harus dibereskan, `PERHATIAN` harus diketahui pengguna. Pemeriksa tidak bisa menilai apakah ceritanya bagus atau gambarnya enak dilihat; itu tugasmu, dengan membuka gambarnya.
+Arti pesan pemeriksa ada di pesannya sendiri. `TAHAN` harus dibereskan, `PERHATIAN` diperbaiki atau dijawab. `periksa --shot s03` cepat untuk mencoba, tetapi tidak membuka final; jalankan sekali tanpa `--shot` di akhir. Pemeriksa tidak bisa menilai apakah ceritanya bagus atau gambarnya enak dilihat; itu tugasmu, dengan membuka gambarnya.

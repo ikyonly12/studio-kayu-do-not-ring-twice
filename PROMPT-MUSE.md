@@ -18,15 +18,16 @@ PENTING: ZIP INI ADALAH PANDUAN, MESIN, DAN REFERENSI GAYA, BUKAN TEMPLATE SCENE
 
 Sekarang hanya pemanasan. Kerjakan berurutan:
 1. Ekstrak ZIP ke folder kerja baru yang bersih dan tidak akan terhapus.
-2. Baca sampai habis, berurutan: README.md, SKILL.md, panduan/1-BIBLE-GAYA.md (sambil MEMBUKA kelima gambar di acuan/), panduan/2-CERITA.md, 3-SUTRADARA.md, 4-MEMBANGUN-ADEGAN.md, 5-SAMBUNGAN-DAN-AKSI.md, 6-TEKNIS.md. Sisanya cukup tahu isinya.
+2. Baca sampai habis, berurutan: README.md, SKILL.md, panduan/1-BIBLE-GAYA.md (sambil MEMBUKA kelima gambar di acuan/), panduan/2-CERITA.md, 3-SUTRADARA.md, 4-MEMBANGUN-ADEGAN.md, 5-SAMBUNGAN-DAN-AKSI.md, 6-TEKNIS.md, dan bagian ATAS 11-DIRECTING-PER-GENRE.md (sebelum daftar genrenya). Sisanya cukup tahu isinya.
 3. Pasang sesuai README, lalu jalankan node alat/doktor.mjs --suara dan node alat/uji.mjs. Tunjukkan keluaran aslinya.
 4. Doktor menggambar satu gambar uji. BUKA gambarnya, baca angka di pojoknya, lalu jalankan node alat/doktor.mjs --angka <angka itu>. Gambar uji ini hanya bukti mesinnya jalan, bukan hasil karya.
 5. Laporkan:
    a. gaya ini dalam kata-katamu sendiri, dan lima hal yang merusaknya;
    b. apa yang boleh dan tidak boleh dipakai ulang antar episode;
    c. apa yang bisa dilakukan mesinnya, apa yang belum bisa, dan bagaimana kamu akan membangun yang belum bisa;
-   d. di titik mana saja kamu harus berhenti menunggu persetujuanku;
-   e. apa pun yang gagal, belum terbukti, atau tidak kamu mengerti.
+   d. apa saja dua belas aspek directing di paket ini, dan satu contoh bagaimana kejadian yang SAMA harus dibuat berbeda untuk horor, komedi, dan haru: kamera, cahaya, tempo, bunyi, dan aktingnya;
+   e. di titik mana saja kamu harus berhenti menunggu persetujuanku;
+   f. apa pun yang gagal, belum terbukti, atau tidak kamu mengerti.
 
 Lalu BERHENTI dan tunggu perintahku. Jangan membuat ide, naskah, tokoh, atau episode dulu.
 
@@ -43,7 +44,7 @@ Mulai episode baru. Ikuti SKILL.md gerbang 1 dan panduan/2-CERITA.md.
 Arahanku: [tema, genre, durasi, bahasa, atau tulis: bebas]
 
 Usulkan lima ide yang benar-benar berbeda tempat, masalah, dan genrenya, dan tidak mirip episode mana pun di folder cerita/. Untuk tiap ide tulis:
-- ceritanya dalam satu kalimat, dan pertanyaan yang membuat penonton bertahan;
+- ceritanya dalam satu kalimat, genrenya, dan pertanyaan yang membuat penonton bertahan;
 - gambar pembuka tiga detik, pembaliknya, dan gambar penutupnya;
 - jumlah tokoh dan tempat;
 - apa yang harus kamu bangun baru, dan bagian tersulitnya.
@@ -54,9 +55,9 @@ Sesudah memilih:
 
 ```
 Aku pilih ide nomor [nomor]. [perubahan yang kumau, atau hapus]
-Tulis naskahnya, lalu kerjakan gerbang 2 di SKILL.md sampai selesai: simpan dengan alat/baru.mjs, tulis cerita.json, jalankan alat/periksa.mjs --naskah-saja, lalu alat/matriks.mjs dan isi aksi, benda, dan reaksi untuk SETIAP baris.
+Tulis naskahnya, lalu kerjakan gerbang 2 di SKILL.md sampai selesai: simpan dengan alat/baru.mjs, jalankan alat/arahan.mjs --genre <genrenya>, jawab ke-12 pertanyaannya dari naskah ini di cerita.json (genre, arahan, peran tiap shot), jalankan alat/periksa.mjs --naskah-saja, lalu alat/matriks.mjs dan isi aksi, benda, dan reaksi untuk SETIAP baris.
 
-Balas dengan: naskah lengkap; tokoh (gender, umur, siluet, sifat suara); tempat (bangunan, benda penting, sumber cahaya); denah tiap adegan; tabel shot (detik, kutipan naskah, yang terlihat, siapa berbuat apa, kamera dan alasannya, kenapa dipotong di situ); matriks naskah dan gambar; dan kemampuan baru yang perlu dibangun.
+Balas dengan: naskah lengkap; genre, alasannya, dan dua belas keputusan arahannya; tokoh (gender, umur, siluet, sifat suara); tempat (bangunan, benda penting, sumber cahaya); denah tiap adegan; tabel shot (detik, kutipan naskah, yang terlihat, siapa berbuat apa, kamera dan alasannya, kenapa dipotong di situ); matriks naskah dan gambar; dan kemampuan baru yang perlu dibangun.
 Setiap baris narasi dan dialog harus cocok dengan tindakan, benda, reaksi, atau keterangan yang benar-benar terlihat. Lalu BERHENTI. Jangan menggambar sebelum aku setuju.
 ```
 
@@ -65,15 +66,20 @@ Setiap baris narasi dan dialog harus cocok dengan tindakan, benda, reaksi, atau 
 ```
 Buat episode baru dari NASKAH di bawah. Status naskah: [DIKUNCI, tidak boleh berubah satu kata pun / boleh kamu usulkan perubahan].
 
-Kerjakan gerbang 2 di SKILL.md: tentukan satu genre utamanya dan baca bagian genre itu di panduan/2-CERITA.md, bedah naskahnya, simpan apa adanya dengan alat/baru.mjs, tulis cerita.json (isi "panjang" dan "saat" bila catatanku menyebut durasi atau detik), jalankan alat/periksa.mjs --naskah-saja, lalu alat/matriks.mjs dan isi aksi, benda, dan reaksi untuk SETIAP baris.
+Kerjakan gerbang 2 di SKILL.md. Bedah naskahnya, lalu tentukan SATU genre utama dari apa yang harus dirasakan penonton. Baca bagian genre itu di panduan/2-CERITA.md, lalu jalankan node alat/arahan.mjs --genre <genrenya>.
+
+Directing bagiku berarti SELURUH pembuatan videonya. Jadi genre harus terasa di dua belas aspek: struktur, narator, blocking, akting, kamera, lensa, cahaya, tempo, bunyi, teks, bahan, dan payoff. Jawab tiap pertanyaannya dari naskah ini, sebut shotnya, dan jangan menyalin kalimat panduan. Genre itu prinsip dan patokan, bukan preset.
+
+Simpan naskahnya apa adanya dengan alat/baru.mjs, tulis cerita.json termasuk genre, arahan, dan peran tiap shot (isi "panjang" dan "saat" bila catatanku menyebut durasi atau detik), jalankan alat/periksa.mjs --naskah-saja, lalu alat/matriks.mjs dan isi aksi, benda, dan reaksi untuk SETIAP baris.
 
 Balas dengan:
-a. ceritanya dalam dua kalimat, genrenya, dan satu pertanyaan yang membuat penonton bertahan;
+a. ceritanya dalam dua kalimat, genrenya dan alasannya dari naskah, dan satu pertanyaan yang membuat penonton bertahan;
 b. tokoh: gender, umur, siluet, sifat suara, dan kutipan naskahnya;
 c. tempat: bangunan, benda penting, sumber cahaya, dan kutipan naskahnya;
 d. denah tiap adegan, dan tabel shot: detik, kutipan naskah, yang terlihat, siapa berbuat apa, kamera dan alasannya, kenapa dipotong di situ;
-e. matriks naskah dan gambar;
-f. kemampuan baru yang harus dibangun, dan bagian yang sulit atau perlu kuputuskan.
+e. dua belas keputusan arahan dalam satu tabel: aspek, keputusanmu, di shot mana terlihat, dan kenapa itu cocok untuk genrenya;
+f. matriks naskah dan gambar;
+g. kemampuan baru yang harus dibangun, dan bagian yang sulit atau perlu kuputuskan.
 Kalau ada baris yang tidak bisa diperlihatkan, bilang; jangan ditempel ke gerakan yang tidak berhubungan. Lalu BERHENTI. Jangan menggambar sebelum aku setuju.
 
 Catatan sutradara adalah arahan untukmu: ikuti, tetapi jangan diucapkan, ditulis di layar, atau dibocorkan sebelum waktunya.
@@ -92,11 +98,15 @@ Naskah dan rencana shotnya setuju. Kerjakan gerbang 3 di SKILL.md menurut pandua
 
 Bangun tokoh, tempat, benda, blocking, akting, kamera, dan cahaya BARU khusus cerita ini. Tidak ada yang diambil dari acuan/, contoh kode, atau episode lain. Kemampuan yang belum ada kamu bangun menurut panduan/8-MEMPERLUAS-MESIN.md.
 
-Buka gambarnya di setiap langkah: tiap tokoh, tiap tempat dari depan dan dari arah balik, denah, lalu tiap shot. Bereskan semua TAHAN dari alat/periksa.mjs tanpa mengubah pemeriksanya, lalu jalankan alat/matriks.mjs sampai LULUS.
+Buka gambarnya di setiap langkah: tiap tokoh, tiap tempat dari depan dan dari arah balik, denah, lalu tiap shot. Untuk shot yang paling banyak geraknya, buka juga alat/lihat.mjs --strip. Di tiap langkah, buka lagi keputusan arahan yang bersangkutan.
+
+Bereskan semua TAHAN dari alat/periksa.mjs tanpa mengubah pemeriksanya. Tiap PERHATIAN diperbaiki, atau dijawab di "abaikan" dengan alasan dari gambarnya; bukan alasan supaya lolos. Ukuran genre yang di luar rentang diperbaiki di videonya; menyimpang hanya bila naskahnya meminta, dengan kutipannya.
+Lalu jalankan alat/matriks.mjs sampai LULUS, dan alat/penilai.mjs. Kalau kamu bisa membuka sesi atau agen terpisah yang belum membaca naskahnya, dia yang menilai. Kalau tidak bisa, nilai sendiri dan tulis "pembuat sendiri".
 
 Kirim kepadaku:
 - lembar.png dan sambungan.png dari episode ini, bukan gambar contoh;
 - cacat yang kamu temukan dan perbaiki di tiap putaran;
+- hasil ukuran genre dari periksa, daftar yang kamu jawab atau simpangkan beserta alasannya, dan apa kata penilai;
 - tiga shot yang menurutmu masih paling lemah;
 - satu kalimat per tempat: "cahayanya datang dari ..., karena ...".
 Lalu BERHENTI. Jangan merender utuh sebelum aku setuju.
@@ -108,7 +118,7 @@ Lalu BERHENTI. Jangan merender utuh sebelum aku setuju.
 Gambarnya setuju. Kerjakan gerbang 4 di SKILL.md.
 
 1. Kalau aku melampirkan rekaman, pakai itu. Kalau tidak dan naskahnya bahasa Inggris, pakai suara gratis mesin.suara.phonon. Gender, umur, dan watak suara harus cocok dengan tokohnya. Bahasa lain: tanya aku dulu.
-2. Tulis bunyi-kata.json dan bunyi.py seperlunya, lalu ulangi alat/periksa.mjs dan alat/matriks.mjs sampai LULUS.
+2. Tulis bunyi-kata.json dan bunyi.py seperlunya, menurut keputusan arahan untuk bunyi, lalu ulangi alat/periksa.mjs, alat/matriks.mjs, dan alat/penilai.mjs sampai LULUS.
 3. Buat animatic dari adegan episode ini: node alat/pratinjau.mjs --cerita [id]. BUKA beberapa gambarnya, perbaiki tempo dan teksnya.
 
 Kirim MP4 animaticnya, suara yang dipakai tiap tokoh, dan detik mana yang perlu kudengar sendiri. Geraknya memang patah-patah di animatic. Lalu BERHENTI dan tunggu persetujuanku.
@@ -119,19 +129,21 @@ Ingin melihat gerak halusnya dulu? Balas: `Buat draf: node alat/film.mjs --cerit
 ## Prompt 5 · Final
 
 ```
-Animaticnya setuju, lanjut render final. Kutipan persetujuanku untuk --disetujui: "Animaticnya setuju, lanjut render final".
+Animaticnya setuju, lanjut render final.
+
+0. Catat persetujuanku: node alat/setuju.mjs --cerita [id] --kutipan "Animaticnya setuju, lanjut render final". Kalau ditolak karena gambarnya sudah berubah sejak animatic yang kulihat, BERHENTI, kirim animatic baru, dan minta persetujuanku lagi.
 
 1. Ukur satu shot, lalu sebutkan perkiraan waktunya.
-2. node alat/film.mjs --cerita [id] --mutu final --menit 4 --disetujui "Animaticnya setuju, lanjut render final". Ulangi perintah yang sama sampai tertulis SELESAI.
+2. node alat/film.mjs --cerita [id] --mutu final --menit 4. Ulangi perintah yang sama sampai tertulis SELESAI.
 3. node alat/serah.mjs --cerita [id]. BUKA lembar.png-nya, periksa, lalu jalankan lagi dengan --angka.
 
-Kirim berkas master, salinan WhatsApp, dan hasil pemeriksaannya. Jangan mengunggah ke mana pun.
+Kirim berkas master, salinan WhatsApp, hasil pemeriksaannya, dan daftar SENGAJA yang dicetak serah. Jangan mengunggah ke mana pun.
 ```
 
 ## Prompt 6 · Episode berikutnya
 
 ```
-Episode [id] selesai. Sebelum episode berikutnya, tulis singkat: apa yang berhasil, apa yang lemah, dan kemampuan baru apa yang sekarang ada di mesin/tambahan/. Episode berikutnya tidak boleh memakai tempat, tokoh, palet, susunan shot, atau pola pembalik yang sama. Lalu tunggu perintahku.
+Episode [id] selesai. Sebelum episode berikutnya, tulis singkat: apa yang berhasil, apa yang lemah, dan kemampuan baru apa yang sekarang ada di mesin/tambahan/. Episode berikutnya tidak boleh memakai tempat, tokoh, palet, susunan shot, atau pola pembalik yang sama. Kalau genrenya sama, sumber cahaya, sudut pandang, benda kunci, dan bunyi khasnya tetap harus lain. Lalu tunggu perintahku.
 ```
 
 ## Kalau hasilnya kurang
@@ -141,6 +153,10 @@ Episode [id] selesai. Sebelum episode berikutnya, tulis singkat: apa yang berhas
 | Terlihat seperti episode lama atau contoh | `Ujiannya: ganti naskahnya, apakah gambar ini masih cocok? Untuk tiap tempat, tokoh, dan shot, tulis kalimat naskah yang membuatnya harus begitu. Yang tidak punya alasan dibangun ulang dari awal menurut 4-MEMBANGUN-ADEGAN.md.` |
 | Gambarnya tidak cocok dengan naskah | `Buka matriks dan lembar buktinya. Untuk tiap baris, tulis apa yang benar-benar terlihat. Yang tidak membuktikan barisnya diperbaiki adegannya, bukan isian cocok-nya.` |
 | Dia mengubah cerita karena sulit | `Kembalikan ceritanya. Bangun kemampuannya menurut 8-MEMPERLUAS-MESIN.md dan tunjukkan ujinya sendirian dulu.` |
+| Genrenya tidak terasa | `Tanpa judul dan narator, genre apa yang terasa dari gambarnya? Buka arahan di cerita.json, dan untuk tiap aspek dari dua belas tulis di detik berapa keputusannya terlihat atau terdengar. Yang tidak terlihat dikerjakan ulang di videonya, bukan kalimatnya.` |
+| Dua episode beda genre terasa sama | `Sandingkan ukuran genre kedua episode dari periksa: terang, gelap, panjang shot, hening, jarak, kamera. Tulis mana yang hampir sama, lalu ubah episode ini menurut alat/arahan.mjs --genre.` |
+| Badan menembus, kaki meluncur | `Jalankan periksa, buka titik yang disebut dengan lihat --shot dan --strip. Perbaiki letak dan geraknya. Jangan dijawab di abaikan.` |
+| Dia bingung sampai mana | `Jalankan node alat/keadaan.mjs --cerita [id], tempel keluarannya, lalu lanjutkan dari perintah yang disebut di sana.` |
 | Sambungan shot terasa patah | `Buka sambungan.png. Untuk tiap pasang, tulis letak dan arah tiap orang di kiri dan kanan potongan, lalu alasan potongannya. Pindahkan semua letak ke berkas adegan, potong di tengah gerakan, dan tunjukkan sambungan.png yang baru.` |
 | Aksinya tidak terasa | `Untuk tiap pukulan atau jatuh, tulis detik ancang-ancang, kena, dan jedanya. Pastikan kena dan akibatnya ada dalam satu gambar, tidak tertutup, dan yang terbesar diberi jeda setengah detik.` |
 | Semua shot terasa sama | `Tulis jarak, tinggi, dan arah kamera tiap shot dalam satu tabel beserta alasannya dari cerita. Ubah yang alasannya sama.` |

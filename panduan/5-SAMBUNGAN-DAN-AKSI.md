@@ -79,7 +79,8 @@ Tulis **kapan dan di mana kejadiannya**; ancang-ancang, tumpuan, dan pulihnya di
 | Fungsi | Isian |
 |---|---|
 | `lari(id, {...})` | `dari, ke, lewat?, lama?, awal?, akhir?`. `awal`/`akhir: 'lari'` bila sudah atau masih berlari |
-| `putar(id, {...})` | `di, hadap: [dari, ke], lama?`. Berputar dengan melangkah |
+| `putar(id, {...})` | `di, hadap: [dari, ke], lama?, y?`. Berputar dengan melangkah. Setengah putaran wajar 0,9 sampai 1,3 detik; di bawah itu ditandai |
+| `langkah(id, {...})` | `dari, ke, hadap?, mulai?, lama?`. Satu dua langkah kecil: mundur, menepi, mendekat. Badannya tetap menghadap `hadap` |
 | `lompat(id, {...})` | `dari, ke, tinggi?, y?, yKe?, laju?`. `laju` diisi bila ia datang sambil berlari. Hasilnya punya `tolak` dan `mendarat` |
 | `jatuh(id, {...})` | `di, hadap, kena, arah?, lama?, lanjut?`. Roboh seperti papan; `arah` 0 ke depan, 3,14 ke belakang. `lanjut: true` bila ia sudah kehilangan imbang |
 | `pukul(id, {...})` | `di, hadap, kena, sasaran: [x, y, z] atau fungsi, tangan?, maju?` |
@@ -111,4 +112,4 @@ Badan tertahan sesaat, kamera terguncang, serpihan dan debu terlempar lalu tetap
 
 `node alat/periksa.mjs` menulis `out/<id>/periksa/sambungan.png`: gambar terakhir dan pertama tiap potongan, berdampingan. **Buka dan lihat setiap pasang sebelum merender.** Tanyakan: orangnya masih orang yang sama di tempat yang sama? Mata harus lari ke mana?
 
-`TAHAN` untuk orang yang berpindah sendiri, benda hilang, pintu berubah, dan waktu yang melompat tanpa alasan. `PERHATIAN` untuk garis yang diseberangi, arah gerak terbalik, gambar kembar, bentuk yang meleset, dan benturan yang tertutup atau di luar gambar. Pemeriksa juga memberi tahu bila benda melintang di depan mulut atau mata, dan bila teks menimpa muka siapa pun. `PERHATIAN` boleh dilanggar dengan sengaja; katakan alasannya kepada pengguna.
+`TAHAN` untuk orang yang berpindah sendiri, benda hilang, pintu berubah, dan waktu yang melompat tanpa alasan. `PERHATIAN` untuk garis yang diseberangi, arah gerak terbalik, gambar kembar, bentuk yang meleset, dan benturan yang tertutup atau di luar gambar. Pemeriksa juga memberi tahu bila benda melintang di depan mulut atau mata, dan bila teks menimpa muka siapa pun. `PERHATIAN` yang disengaja dijawab lewat `abaikan` (`10-RENDER-DAN-MUTU.md`).

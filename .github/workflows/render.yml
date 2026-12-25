@@ -5,7 +5,7 @@ on:
     inputs:
       cerita: { description: Folder di cerita/, required: true, type: string }
       shot: { description: 'Hanya shot ini, misalnya s01,s02. Kosong = semua', default: '', type: string }
-      mesin: { description: Jumlah mesin (1-40), default: '40', type: string }
+      mesin: { description: 'Jumlah mesin (1-40, dibulatkan)', default: 40, type: number }
 permissions: { contents: read }
 env: { CERITA: '${{ inputs.cerita }}', SHOT: '${{ inputs.shot }}', MESIN: '${{ inputs.mesin }}' }
 jobs:
@@ -14,13 +14,16 @@ jobs:
     timeout-minutes: 15
     outputs: { daftar: '${{ steps.d.outputs.daftar }}' }
     steps:
+      - if: ${{ !github.event.repository.private }}
+        run: echo '::warning::Repo ini publik. Naskah, dunia, dan gambarnya bisa dilihat siapa saja.'
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm }
       - run: npm install --no-audit --no-fund
       - run: node alat/periksa.mjs --cerita "$CERITA" --naskah-saja
+      - run: node alat/film.mjs --cerita "$CERITA" --mutu final --tanpa-suara --cek-gerbang
       - id: d
-        run: node -e 'const n=Math.min(40,Math.max(1,+process.env.MESIN||40));console.log("daftar="+JSON.stringify([...Array(n).keys()].map(i=>i+"/"+n)))' >> "$GITHUB_OUTPUT"
+        run: node -e 'const x=Number(process.env.MESIN);const n=Number.isFinite(x)&&String(process.env.MESIN).trim()?Math.min(40,Math.max(1,Math.round(x))):40;console.log("daftar="+JSON.stringify([...Array(n).keys()].map(i=>i+"/"+n)))' >> "$GITHUB_OUTPUT"
   gambar:
     needs: siap
     runs-on: ubuntu-latest
@@ -30,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 24 }
+        with: { node-version: 24, cache: npm }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
       - run: npm install --no-audit --no-fund
       - run: |
