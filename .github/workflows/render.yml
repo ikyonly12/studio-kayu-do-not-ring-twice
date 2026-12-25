@@ -1,0 +1,40 @@
+name: render
+run-name: ${{ inputs.cerita }} · ${{ inputs.shot || 'semua shot' }}
+on:
+  workflow_dispatch:
+    inputs:
+      cerita: { description: Folder di cerita/, required: true, type: string }
+      shot: { description: 'Hanya shot ini, misalnya s01,s02. Kosong = semua', default: '', type: string }
+      mesin: { description: Jumlah mesin (1-40), default: '40', type: string }
+permissions: { contents: read }
+env: { CERITA: '${{ inputs.cerita }}', SHOT: '${{ inputs.shot }}', MESIN: '${{ inputs.mesin }}' }
+jobs:
+  siap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: { daftar: '${{ steps.d.outputs.daftar }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: node alat/periksa.mjs --cerita "$CERITA" --naskah-saja
+      - id: d
+        run: node -e 'const n=Math.min(40,Math.max(1,+process.env.MESIN||40));console.log("daftar="+JSON.stringify([...Array(n).keys()].map(i=>i+"/"+n)))' >> "$GITHUB_OUTPUT"
+  gambar:
+    needs: siap
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { bagian: '${{ fromJson(needs.siap.outputs.daftar) }}' } }
+    env: { BAGIAN: '${{ matrix.bagian }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri
+      - run: npm install --no-audit --no-fund
+      - run: |
+          if [ -n "$SHOT" ]; then set -- --shot "$SHOT"; else set --; fi
+          node alat/film.mjs --cerita "$CERITA" --mutu final --gambar-saja --tanpa-suara --bagian "$BAGIAN" "$@"
+      - uses: actions/upload-artifact@v7
+        with: { name: 'gambar-${{ strategy.job-index }}', path: 'out/${{ inputs.cerita }}/final/gambar', retention-days: 3 }

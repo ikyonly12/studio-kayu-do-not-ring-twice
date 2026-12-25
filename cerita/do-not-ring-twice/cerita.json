@@ -1,0 +1,394 @@
+{
+ "judul": "Do Not Ring Twice",
+ "bahasa": "en",
+ "seed": 2512,
+ "panjang": [
+  60,
+  70
+ ],
+ "tokoh": [
+  {
+   "id": "eli",
+   "bukti": "Eli",
+   "gender": "laki-laki",
+   "umur": "62 tahun",
+   "wujud": "penjaga museum tua bertubuh ramping, topi datar, janggut pendek, mantel panjang, senter selalu di tangan kiri"
+  },
+  {
+   "id": "mara",
+   "bukti": "MARA",
+   "gender": "perempuan",
+   "umur": "29 tahun",
+   "wujud": "pencuri muda bertubuh kecil, rambut dikepang ketat, syal merah bata, tas selempang sempit, sepatu basah"
+  }
+ ],
+ "tempat": [
+  {
+   "id": "galeri-museum",
+   "bukti": "museum"
+  }
+ ],
+ "suara": {
+  "eli": {
+   "gender": "laki-laki"
+  },
+  "mara": {
+   "gender": "perempuan"
+  }
+ },
+ "ucapan": [
+  {
+   "id": "l01",
+   "siapa": "narator",
+   "teks": "At closing time, the museum bell rang twice. That meant someone was still inside."
+  },
+  {
+   "id": "l02",
+   "siapa": "eli",
+   "teks": "Who touched you?"
+  },
+  {
+   "id": "l03",
+   "siapa": "narator",
+   "teks": "Eli had left the wooden king pointing at the door. Now it pointed behind him."
+  },
+  {
+   "id": "l04",
+   "siapa": "eli",
+   "teks": "Stay there."
+  },
+  {
+   "id": "l05",
+   "siapa": "narator",
+   "teks": "He turned the arm back. Click. The king pointed at the glass case."
+  },
+  {
+   "id": "l06",
+   "siapa": "eli",
+   "teks": "Empty."
+  },
+  {
+   "id": "l07",
+   "siapa": "narator",
+   "teks": "But a wet footprint crossed the clean floor, and the silver key was gone."
+  },
+  {
+   "id": "l08",
+   "siapa": "eli",
+   "teks": "You are helping him, aren't you?"
+  },
+  {
+   "id": "l09",
+   "siapa": "narator",
+   "teks": "Then Eli saw a black string tied to the king's wrist."
+  },
+  {
+   "id": "l10",
+   "siapa": "eli",
+   "teks": "Good. Pull again."
+  },
+  {
+   "id": "l11",
+   "siapa": "narator",
+   "teks": "Eli hid behind the curtain and waited."
+  },
+  {
+   "id": "l12",
+   "siapa": "mara",
+   "teks": "Almost there."
+  },
+  {
+   "id": "l13",
+   "siapa": "narator",
+   "teks": "The string moved. The king pointed at the tall wardrobe."
+  },
+  {
+   "id": "l14",
+   "siapa": "eli",
+   "teks": "Found you."
+  },
+  {
+   "id": "l15",
+   "siapa": "mara",
+   "teks": "I only wanted the key."
+  },
+  {
+   "id": "l16",
+   "siapa": "eli",
+   "teks": "Then use the door."
+  },
+  {
+   "id": "l17",
+   "siapa": "narator",
+   "teks": "Eli took the key, turned the king toward the exit, and the bell rang once."
+  }
+ ],
+ "adegan": [
+  {
+   "id": "galeri-malam",
+   "tempat": "galeri-museum",
+   "tokoh": [
+    "eli",
+    "mara"
+   ],
+   "denah": "Patung raja kayu berdiri di tengah galeri, pintu keluar di belakang kiri, lemari kaca di kanan, tirai di kiri depan, lemari tinggi di kanan belakang; Eli bergerak mengelilingi patung, Mara tetap tersembunyi di lemari tinggi sampai ditemukan, kamera tinggal di sisi depan galeri dan tidak menyeberangi garis Eli-patung."
+  }
+ ],
+ "shot": [
+  {
+   "id": "s01",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "At closing time, the museum bell rang twice. That meant someone was still inside."
+   ],
+   "sebab": "Bel kedua membuat tangan Eli berhenti di pergelangan patung",
+   "ucapan": [
+    "l01"
+   ],
+   "lama": 7.5,
+   "bunyi": [
+    {
+     "nama": "bel_museum_dua",
+     "di": 0.7,
+     "lama": 2.8,
+     "db": -16,
+     "pan": -0.3
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Who touched you?"
+   ],
+   "sebab": "Eli bertanya langsung kepada patung yang berubah arah",
+   "ucapan": [
+    "l02"
+   ],
+   "sambung": "Wajah Eli dan tangan patung tetap dalam bingkai yang sama"
+  },
+  {
+   "id": "s03",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Eli had left the wooden king pointing at the door. Now it pointed behind him."
+   ],
+   "sebab": "Arah lama ke pintu dibandingkan dengan arah baru ke belakang Eli",
+   "ucapan": [
+    "l03"
+   ],
+   "sambung": "Kepala Eli berputar dari pintu mengikuti arah tunjuk patung",
+   "lama": 6.0
+  },
+  {
+   "id": "s04",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Stay there."
+   ],
+   "sebab": "Eli memperlakukan patung seperti tersangka yang bisa bergerak",
+   "ucapan": [
+    "l04"
+   ],
+   "sambung": "Telapak Eli terangkat di depan wajah patung"
+  },
+  {
+   "id": "s05",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "He turned the arm back. Click. The king pointed at the glass case."
+   ],
+   "sebab": "Eli mengembalikan lengan patung tetapi lengan itu bergerak lagi",
+   "ucapan": [
+    "l05"
+   ],
+   "sambung": "Bunyi klik membawa mata ke arah lemari kaca",
+   "lama": 6.0,
+   "bunyi": [
+    {
+     "nama": "klik_lengan_patung",
+     "di": 1.77,
+     "lama": 0.35,
+     "db": -12,
+     "pan": 0
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Empty."
+   ],
+   "sebab": "Lemari kaca yang ditunjuk ternyata kosong",
+   "ucapan": [
+    "l06"
+   ],
+   "sambung": "Pintu lemari terbuka dan ruang kosongnya terlihat jelas"
+  },
+  {
+   "id": "s07",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "But a wet footprint crossed the clean floor, and the silver key was gone."
+   ],
+   "sebab": "Jejak basah dan kunci hilang membuktikan ada orang lain",
+   "ucapan": [
+    "l07"
+   ],
+   "sambung": "Kamera turun dari lemari ke jejak kaki di lantai",
+   "lama": 6.0
+  },
+  {
+   "id": "s08",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "You are helping him, aren't you?"
+   ],
+   "sebab": "Eli menuduh patung membantu orang yang bersembunyi",
+   "ucapan": [
+    "l08"
+   ],
+   "sambung": "Eli menatap patung lalu melirik ke arah jejak kaki"
+  },
+  {
+   "id": "s09",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Then Eli saw a black string tied to the king's wrist."
+   ],
+   "sebab": "Benang hitam di pergelangan patung mengubah dugaan menjadi bukti",
+   "ucapan": [
+    "l09"
+   ],
+   "sambung": "Cahaya senter menemukan benang tipis di pergelangan kayu"
+  },
+  {
+   "id": "s10",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Good. Pull again."
+   ],
+   "sebab": "Eli memutuskan memakai jebakan pencuri untuk menangkapnya",
+   "ucapan": [
+    "l10"
+   ],
+   "sambung": "Eli tersenyum kecil dan mundur dari patung"
+  },
+  {
+   "id": "s11",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Eli hid behind the curtain and waited."
+   ],
+   "sebab": "Eli bersembunyi sehingga pencuri berani menarik benang lagi",
+   "ucapan": [
+    "l11"
+   ],
+   "sambung": "Tirai menutup tubuh Eli tetapi matanya tetap terlihat",
+   "lama": 4.8
+  },
+  {
+   "id": "s12",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Almost there."
+   ],
+   "sebab": "Suara Mara terdengar dari tempat persembunyiannya",
+   "ucapan": [
+    "l12"
+   ],
+   "sambung": "Eli menahan napas saat suara datang dari lemari tinggi"
+  },
+  {
+   "id": "s13",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "The string moved. The king pointed at the tall wardrobe."
+   ],
+   "sebab": "Benang bergerak dan patung menunjuk tempat Mara bersembunyi",
+   "ucapan": [
+    "l13"
+   ],
+   "sambung": "Mata mengikuti benang dari pergelangan patung ke lemari tinggi",
+   "lama": 5.8,
+   "bunyi": [
+    {
+     "nama": "benang_ditarik",
+     "di": 0.8,
+     "lama": 0.7,
+     "db": -20,
+     "pan": 0.2
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Found you."
+   ],
+   "sebab": "Eli membuka lemari dan menemukan Mara",
+   "ucapan": [
+    "l14"
+   ],
+   "sambung": "Pintu lemari terbuka tepat pada kata Eli",
+   "bunyi": [
+    {
+     "nama": "pintu_lemari_tinggi",
+     "di": 0.05,
+     "lama": 1.0,
+     "db": -16,
+     "pan": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "I only wanted the key."
+   ],
+   "sebab": "Mara menunjukkan kunci perak yang ia curi",
+   "ucapan": [
+    "l15"
+   ],
+   "sambung": "Kunci perak terangkat di tangan Mara"
+  },
+  {
+   "id": "s16",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Then use the door."
+   ],
+   "sebab": "Eli memberi jalan keluar yang sah kepada Mara",
+   "ucapan": [
+    "l16"
+   ],
+   "sambung": "Tangan Eli beralih dari kunci ke pintu keluar"
+  },
+  {
+   "id": "s17",
+   "adegan": "galeri-malam",
+   "kutipan": [
+    "Eli took the key, turned the king toward the exit, and the bell rang once."
+   ],
+   "sebab": "Kunci kembali, patung menunjuk keluar, dan bel berbunyi sekali",
+   "ucapan": [
+    "l17"
+   ],
+   "sambung": "Lengan patung dan pintu keluar berada dalam satu gambar penutup",
+   "lama": 7.0,
+   "bunyi": [
+    {
+     "nama": "bel_museum_satu",
+     "di": 4.85,
+     "lama": 2.2,
+     "db": -16,
+     "pan": -0.3
+    }
+   ]
+  }
+ ]
+}
