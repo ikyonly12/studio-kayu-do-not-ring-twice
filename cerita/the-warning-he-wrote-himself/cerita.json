@@ -1,0 +1,887 @@
+{
+  "judul": "The Warning He Wrote Himself",
+  "bahasa": "en",
+  "seed": 261226,
+  "panjang": [
+    60,
+    70
+  ],
+  "tokoh": [
+    {
+      "id": "elias",
+      "bukti": "Eleven eleven.",
+      "gender": "laki-laki",
+      "umur": "42 tahun",
+      "wujud": "penjaga malam kurus tinggi, topi petugas biru tua, rompi reflektif kuning pudar, kemeja abu, dasi longgar, hidung bengkok"
+    },
+    {
+      "id": "elias_luar",
+      "bukti": "Do not open the door.",
+      "gender": "laki-laki",
+      "umur": "42 tahun",
+      "wujud": "orang yang sama persis dengan Elias: topi petugas biru tua, rompi reflektif kuning pudar, kemeja abu, dasi longgar, hidung bengkok"
+    }
+  ],
+  "tempat": [
+    {
+      "id": "ruang-keamanan",
+      "bukti": "Do not open the door.",
+      "wujud": "ruang keamanan stasiun kecil: meja monitor, jam dinding 11:11, pintu berkaca kawat ke koridor, telepon meja dan telepon koridor, logbook, kursi, loker, lampu meja hijau"
+    }
+  ],
+  "suara": {
+    "elias": {
+      "gender": "laki-laki"
+    },
+    "elias_luar": {
+      "gender": "laki-laki"
+    }
+  },
+  "ucapan": [
+    {
+      "id": "l01",
+      "siapa": "elias",
+      "teks": "Eleven eleven."
+    },
+    {
+      "id": "l02",
+      "siapa": "elias",
+      "teks": "Who left this?"
+    },
+    {
+      "id": "l03",
+      "siapa": "elias",
+      "teks": "Do not open the door."
+    },
+    {
+      "id": "l04",
+      "siapa": "elias",
+      "teks": "He is already inside."
+    },
+    {
+      "id": "l05",
+      "siapa": "elias",
+      "teks": "Hello?"
+    },
+    {
+      "id": "l06",
+      "siapa": "elias_luar",
+      "teks": "Do not open the door.",
+      "saring": "telepon"
+    },
+    {
+      "id": "l07",
+      "siapa": "elias",
+      "teks": "Who is this?"
+    },
+    {
+      "id": "l08",
+      "siapa": "elias_luar",
+      "teks": "He is already inside.",
+      "saring": "telepon"
+    },
+    {
+      "id": "l09",
+      "siapa": "elias",
+      "teks": "Stop copying me."
+    },
+    {
+      "id": "l10",
+      "siapa": "elias_luar",
+      "teks": "Then stop locking it.",
+      "saring": "telepon"
+    },
+    {
+      "id": "l11",
+      "siapa": "elias",
+      "teks": "I locked it to keep him out."
+    },
+    {
+      "id": "l12",
+      "siapa": "elias_luar",
+      "teks": "You locked him in.",
+      "saring": "telepon"
+    },
+    {
+      "id": "l13",
+      "siapa": "elias",
+      "teks": "No."
+    },
+    {
+      "id": "l14",
+      "siapa": "elias",
+      "teks": "This is my handwriting."
+    },
+    {
+      "id": "l15",
+      "siapa": "elias_luar",
+      "teks": "Then write it again.",
+      "saring": "telepon"
+    },
+    {
+      "id": "l16",
+      "siapa": "elias",
+      "teks": "Eleven eleven."
+    }
+  ],
+  "genre": {
+    "utama": "misteri",
+    "pendamping": "horor",
+    "alasan": "Do not open the door. He is already inside. Then write it again."
+  },
+  "arahan": {
+    "struktur": "s01 catatan dan jam 11:11 menjadi pertanyaan, s06 suara sendiri mendukung tebakan salah, s14 kunci yang sama membuat semua petunjuk berarti loop",
+    "narator": "tanpa narator; peringatan yang sama diucapkan Elias s03 dan dirinya di telepon s06 sehingga kalimat benar dua kali dengan arti berbeda",
+    "blocking": "Elias bergerak dari meja s01 ke pintu [0,80,-0,45] s03 lalu keluar s12-s13, sedangkan Elias luar menunggu jauh di koridor timur dan hanya ke pintu untuk ketukan, kunci, dan masuk s13 membalik posisi mereka",
+    "akting": "mata Elias berhenti pada tulisan s02, tubuh membeku saat ketukan s04, tangan gemetar di gagang s08, lalu menulis dengan sengaja s11",
+    "kamera": "komposisi meja jam catatan s01 diulang persis s16, bidikan kunci s05 dibalik arahnya s14, monitor s09 memperlihatkan wajah yang sama",
+    "lensa": "lensa lebar ruang sempit s03 menyempit pada catatan s02 kunci s05 dan wajah monitor s09 agar petunjuk terbaca tanpa ditunjuk",
+    "cahaya": "lampu meja hijau dan monitor biru menerangi Elias dari samping s01, koridor merah redup di balik kaca pintu, wajah tetap terbaca",
+    "tempo": "hening panjang s04 dan s13 sesudah ketukan, dialog telepon s06 sampai s09 rapat, s16 ditahan sesudah jam kembali",
+    "bunyi": "ketukan pintu s04 kembali s15, kunci meluncur s05 kembali s14, dengung monitor hilang saat Elias menulis s11",
+    "teks": "teks menjauh dari catatan s02 dan jam s01 supaya tulisan peringatan dan 11:11 tetap menjadi pusat gambar",
+    "bahan": "kertas logbook, kuningan kunci cadangan, kaca kawat pintu, plastik telepon hitam, rompi reflektif kuning menjadi bekas pemilik yang sama terlihat s14",
+    "payoff": "Elias luar menyelipkan kunci s14 dan mengetuk s15, lalu s16 mengulang meja jam catatan untuk membuktikan ia menciptakan loop sendiri",
+    "janji": [
+      {
+        "apa": "tiga petunjuk terlihat: tulisan tangan sendiri, kunci dari bawah pintu, wajah sama di monitor",
+        "shot": [
+          "s02",
+          "s05",
+          "s09"
+        ]
+      }
+    ],
+    "tahu": [
+      {
+        "shot": "s06",
+        "penonton": "suara telepon adalah suara Elias sendiri",
+        "tokoh": "Elias masih mengira ada peniru di luar"
+      },
+      {
+        "shot": "s13",
+        "penonton": "Elias luar dan Elias dalam adalah orang yang sama",
+        "tokoh": "Elias luar baru sadar ia harus mengulang peringatan"
+      }
+    ],
+    "palet": {
+      "dominan": "#1d2b33",
+      "kedua": "#6b4a2f",
+      "aksen": "#d7b13b"
+    },
+    "menyimpang": [
+      {
+        "ukuran": "diam",
+        "alasan": "Loop peringatan memaksa Elias berulang kali pergi dari meja ke pintu dan telepon untuk mengunci, menjawab, lalu menulis ulang peringatan yang sama, jadi badannya jarang benar-benar tenang.",
+        "kutipan": "Do not open the door."
+      }
+    ]
+  },
+  "hening": [
+    {
+      "shot": "s04",
+      "di": 1.55,
+      "lama": 1.0
+    },
+    {
+      "shot": "s13",
+      "di": 4.0,
+      "lama": 1.1
+    }
+  ],
+  "adegan": [
+    {
+      "id": "loop-keamanan",
+      "tempat": "ruang-keamanan",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "denah": "Ruang keamanan di z negatif dengan meja monitor kiri, jam dinding belakang, pintu berkaca kawat di x kanan bidang z nol, koridor pendek z positif dengan telepon dinding; Elias mulai di meja, Elias luar di koridor, mereka bertukar sisi sesudah s12 tanpa kamera menyeberangi garis pintu secara membingungkan."
+    }
+  ],
+  "shot": [
+    {
+      "id": "s01",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "hook",
+        "orientasi"
+      ],
+      "kutipan": [
+        "Eleven eleven."
+      ],
+      "sebab": "Jam dinding dan catatan di meja sama-sama menunjuk 11:11 saat Elias terbangun",
+      "lama": 3.2,
+      "ucapan": [
+        {
+          "id": "l01",
+          "di": 0.35,
+          "jeda": 0.25
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "clock_tick",
+          "di": 0,
+          "lama": 3.2,
+          "db": -28
+        },
+        {
+          "nama": "paper_slide",
+          "di": 1.0,
+          "lama": 0.7,
+          "db": -24
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "tokoh": [
+        "elias"
+      ]
+    },
+    {
+      "id": "s02",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "petunjuk",
+        "reaksi"
+      ],
+      "kutipan": [
+        "Who left this?",
+        "Do not open the door."
+      ],
+      "sebab": "Elias membaca catatan dengan tulisan tangannya sendiri",
+      "lama": 4.8,
+      "ucapan": [
+        {
+          "id": "l02",
+          "di": 0.3,
+          "jeda": 0.5
+        },
+        {
+          "id": "l03",
+          "jeda": 0.3
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "paper_slide",
+          "di": 0.2,
+          "lama": 0.8,
+          "db": -25
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Mata Elias naik dari jam ke catatan",
+      "tokoh": [
+        "elias"
+      ],
+      "mukaTertutup": "Elias menunduk membaca catatan di meja; wajahnya memang tertutup dari atas saat membaca.",
+      "teks": {
+        "y": 0.74
+      }
+    },
+    {
+      "id": "s03",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "usaha",
+        "petunjuk"
+      ],
+      "kutipan": [
+        "He is already inside."
+      ],
+      "sebab": "Elias mengunci pintu ruang keamanan dan monitor menunjukkan dirinya masih duduk",
+      "lama": 3.9,
+      "ucapan": [
+        {
+          "id": "l04",
+          "di": 0.35,
+          "jeda": 0.25
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "lock_click",
+          "di": 3.45,
+          "lama": 0.8,
+          "db": -18
+        },
+        {
+          "nama": "monitor_hum",
+          "di": 0,
+          "lama": 3.9,
+          "db": -34
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Catatan tertinggal di meja saat Elias menuju pintu",
+      "tokoh": [
+        "elias"
+      ],
+      "mukaTertutup": "Elias berjalan membelakangi kamera menuju pintu sambil berbicara; punggungnya yang bercerita."
+    },
+    {
+      "id": "s04",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "tunggu",
+        "petunjuk"
+      ],
+      "kutipan": [
+        "Do not open the door."
+      ],
+      "sebab": "Ketukan sama datang dari pintu dan Elias membeku menatap gagang",
+      "lama": 2.7,
+      "ucapan": [],
+      "bunyi": [
+        {
+          "nama": "knock",
+          "di": 0.7,
+          "lama": 1.2,
+          "db": -16
+        },
+        {
+          "nama": "clock_tick",
+          "di": 0,
+          "lama": 2.7,
+          "db": -30
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Tangan Elias berhenti di gagang saat ketukan datang",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ]
+    },
+    {
+      "id": "s05",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "petunjuk",
+        "reaksi"
+      ],
+      "kutipan": [
+        "Hello?"
+      ],
+      "sebab": "Kunci cadangan meluncur masuk dari bawah pintu menuju sepatu Elias",
+      "lama": 3.6,
+      "ucapan": [
+        {
+          "id": "l05",
+          "di": 2.3,
+          "jeda": 0.25
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "key_slide",
+          "di": 1.25,
+          "lama": 1.1,
+          "db": -20
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Kunci meluncur ke arah sepatu Elias",
+      "tokoh": [
+        "elias"
+      ],
+      "mukaTertutup": "Elias jongkok menatap kunci di bawah pintu; wajahnya tertutup badannya sendiri dari kamera."
+    },
+    {
+      "id": "s06",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "usaha",
+        "reaksi"
+      ],
+      "kutipan": [
+        "Do not open the door."
+      ],
+      "sebab": "Telepon meja berdering dan suara Elias sendiri memberi peringatan yang sama",
+      "lama": 5.4,
+      "ucapan": [
+        {
+          "id": "l06",
+          "di": 2.85,
+          "jeda": 0.3
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "phone_ring",
+          "di": 0.2,
+          "lama": 2.6,
+          "db": -20
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Telepon berdering di meja yang sama",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "mukaTertutup": "Suara elias_luar datang lewat telepon meja dari koridor; wajahnya memang di luar bingkai saat ia berbicara.",
+      "teks": {
+        "y": 0.7
+      }
+    },
+    {
+      "id": "s07",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "reaksi"
+      ],
+      "kutipan": [
+        "Who is this?",
+        "He is already inside."
+      ],
+      "sebab": "Elias menatap siluet bertopi sama di kaca pintu sambil mendengar jawabannya",
+      "lama": 5.1,
+      "ucapan": [
+        {
+          "id": "l07",
+          "di": 0.3,
+          "jeda": 0.45
+        },
+        {
+          "id": "l08",
+          "jeda": 0.3
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "monitor_hum",
+          "di": 0,
+          "lama": 5.1,
+          "db": -35
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Siluet di kaca pintu menjawab tatapan Elias",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "mukaTertutup": "Jawaban elias_luar terdengar lewat gagang telepon di telinga Elias; orangnya di koridor, di luar bingkai."
+    },
+    {
+      "id": "s08",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "usaha"
+      ],
+      "kutipan": [
+        "Stop copying me.",
+        "Then stop locking it."
+      ],
+      "sebab": "Tangan Elias menekan gagang terkunci sementara kunci di lantai tetap terlihat",
+      "lama": 4.4,
+      "ucapan": [
+        {
+          "id": "l09",
+          "di": 0.3,
+          "jeda": 0.45
+        },
+        {
+          "id": "l10",
+          "jeda": 0.3
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "lock_click",
+          "di": 2.9,
+          "lama": 0.7,
+          "db": -22
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Kunci di lantai tetap terlihat di bawah gagang",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "mukaTertutup": "Suara elias_luar lewat telepon meja dari sisi koridor pintu; wajahnya tidak ditampilkan di shot ini."
+    },
+    {
+      "id": "s09",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "petunjuk",
+        "reaksi"
+      ],
+      "kutipan": [
+        "I locked it to keep him out.",
+        "You locked him in."
+      ],
+      "sebab": "Monitor memperlihatkan Elias lain di koridor menatap kamera keamanan",
+      "lama": 5.2,
+      "ucapan": [
+        {
+          "id": "l11",
+          "di": 0.3,
+          "jeda": 0.45
+        },
+        {
+          "id": "l12",
+          "jeda": 0.3
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "monitor_hum",
+          "di": 0,
+          "lama": 5.2,
+          "db": -33
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Monitor menyala di belakang Elias",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "mukaTertutup": "Suara elias_luar lewat telepon, hanya wajahnya di layar monitor yang terlihat; orangnya di luar bingkai.",
+      "lompat": true,
+      "teks": {
+        "y": 0.57
+      }
+    },
+    {
+      "id": "s10",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "reaksi",
+        "petunjuk"
+      ],
+      "kutipan": [
+        "No.",
+        "This is my handwriting."
+      ],
+      "sebab": "Elias membandingkan catatan dengan coretan tangannya di logbook",
+      "lama": 4.6,
+      "ucapan": [
+        {
+          "id": "l13",
+          "di": 0.3,
+          "jeda": 0.55
+        },
+        {
+          "id": "l14",
+          "jeda": 0.3
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "paper_slide",
+          "di": 1.5,
+          "lama": 0.8,
+          "db": -25
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Catatan dibandingkan dengan logbook",
+      "tokoh": [
+        "elias"
+      ],
+      "mukaTertutup": "Elias menunduk membandingkan catatan dan logbook di meja; wajahnya tertutup dari atas."
+    },
+    {
+      "id": "s11",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "usaha"
+      ],
+      "kutipan": [
+        "Then write it again."
+      ],
+      "sebab": "Elias menulis peringatan yang sama di kertas kosong",
+      "lama": 4.2,
+      "ucapan": [
+        {
+          "id": "l15",
+          "di": 0.55,
+          "jeda": 0.25
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "pencil_write",
+          "di": 1.2,
+          "lama": 2.2,
+          "db": -24
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Pensil bergerak membentuk kata yang sama",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "mukaTertutup": "Perintah elias_luar datang lewat telepon dari koridor; wajahnya memang di luar bingkai saat Elias menulis."
+    },
+    {
+      "id": "s12",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "usaha",
+        "reaksi"
+      ],
+      "kutipan": [
+        "Do not open the door."
+      ],
+      "sebab": "Elias membuka kunci dan melangkah keluar untuk menghadapi orang di koridor",
+      "lama": 3.6,
+      "ucapan": [],
+      "bunyi": [
+        {
+          "nama": "lock_click",
+          "di": 2.4,
+          "lama": 0.7,
+          "db": -18
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Catatan ditinggalkan di meja saat Elias membuka pintu",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ]
+    },
+    {
+      "id": "s13",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "payoff",
+        "reaksi"
+      ],
+      "kutipan": [
+        "Do not open the door."
+      ],
+      "sebab": "Pintu terkunci di belakang Elias dan dirinya yang lain terlihat di dalam ruang keamanan",
+      "lama": 5.2,
+      "ucapan": [],
+      "bunyi": [
+        {
+          "nama": "door_slam",
+          "di": 1.15,
+          "lama": 0.9,
+          "db": -15
+        },
+        {
+          "nama": "knock",
+          "di": 3.1,
+          "lama": 1.0,
+          "db": -20
+        },
+        {
+          "nama": "lock_click",
+          "di": 2.0,
+          "lama": 0.7,
+          "db": -20
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Pintu tertutup memisahkan dua Elias",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ]
+    },
+    {
+      "id": "s14",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "payoff",
+        "petunjuk"
+      ],
+      "kutipan": [
+        "Do not open the door."
+      ],
+      "sebab": "Elias di luar menyelipkan kunci cadangan dari bawah pintu seperti yang ia terima",
+      "lama": 3.8,
+      "ucapan": [],
+      "bunyi": [
+        {
+          "nama": "key_slide",
+          "di": 1.35,
+          "lama": 1.1,
+          "db": -20
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Kunci cadangan berada di tangan Elias luar",
+      "tokoh": [
+        "elias"
+      ],
+      "lompat": true
+    },
+    {
+      "id": "s15",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "payoff",
+        "usaha"
+      ],
+      "kutipan": [
+        "Do not open the door."
+      ],
+      "sebab": "Elias di luar mengangkat telepon koridor lalu mengetuk pintu dengan pola yang sama",
+      "lama": 5.3,
+      "ucapan": [],
+      "bunyi": [
+        {
+          "nama": "phone_ring",
+          "di": 2.65,
+          "lama": 1.4,
+          "db": -24
+        },
+        {
+          "nama": "knock",
+          "di": 4.5,
+          "lama": 0.85,
+          "db": -16
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Telepon koridor terangkat sebelum ketukan",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ]
+    },
+    {
+      "id": "s16",
+      "adegan": "loop-keamanan",
+      "peran": [
+        "penutup",
+        "napas"
+      ],
+      "kutipan": [
+        "Eleven eleven."
+      ],
+      "sebab": "Komposisi awal kembali persis: jam 11:11, catatan di meja, Elias terbangun lagi",
+      "lama": 4.2,
+      "ucapan": [
+        {
+          "id": "l16",
+          "di": 1.15,
+          "jeda": 0.25
+        }
+      ],
+      "bunyi": [
+        {
+          "nama": "clock_tick",
+          "di": 0,
+          "lama": 4.2,
+          "db": -28
+        }
+      ],
+      "kamera": "kamera dirancang per shot di berkas shot",
+      "sambung": "Ketukan terakhir mengembalikan komposisi meja dan jam",
+      "tokoh": [
+        "elias",
+        "elias_luar"
+      ],
+      "mukaTertutup": "Suara elias datang dari koridor di luar bingkai; yang terlihat hanya dirinya yang lain duduk di meja mengulang loop."
+    }
+  ],
+  "latar": [
+    {
+      "nama": "station_hum",
+      "dari": "s01",
+      "sampai": "s16",
+      "db": -36
+    }
+  ],
+  "bangun": [
+    "ruang keamanan stasiun dan koridor pendek",
+    "Elias dan duplikat loop yang sama persis",
+    "jam 11:11 catatan logbook monitor telepon kunci pintu berkaca",
+    "bunyi ketukan kunci telepon monitor jam"
+  ],
+  "abaikan": [
+    {
+      "shot": "s04",
+      "jenis": "muka-terhalang",
+      "alasan": "Elias di dalam terlihat hanya lewat kaca kawat pintu saat membeku mendengar ketukan; pemisahan kaca itu inti gambarnya."
+    },
+    {
+      "shot": "s15",
+      "jenis": "muka-terhalang",
+      "alasan": "Elias luar di dalam ruang menuju meja di balik dinding pemisah saat dirinya mengetuk dari koridor; wajahnya memang tidak ditampilkan."
+    },
+    {
+      "shot": "s13",
+      "jenis": "muka-terhalang",
+      "alasan": "Elias luar masuk ruang di balik daun pintu yang sedang menutup; kamera koridor memang hanya melihat dirinya yang keluar."
+    },
+    {
+      "shot": "s14",
+      "jenis": "muka-terhalang",
+      "alasan": "Elias luar jongkok di dalam ruang di balik pintu terkunci saat kunci meluncur masuk; pemisahan pintu itu inti gambarnya."
+    },
+    {
+      "shot": "s10",
+      "jenis": "garis",
+      "alasan": "Kamera menyeberang garis dengan sengaja saat Elias menyadari tulisan itu tangannya: kiri-kanan tertukar seperti cermin, karena lawan bicaranya adalah dirinya sendiri dari sisi lain loop."
+    },
+    {
+      "shot": "s11",
+      "jenis": "garis",
+      "alasan": "Penyeberangan balik menandai Elias berpindah peran menjadi penulis peringatan; pertukaran sisi cermin itu menunjukkan ia kini menempati posisi dirinya yang lain."
+    },
+    {
+      "shot": "s15",
+      "jenis": "muka-mepet",
+      "alasan": "Kamera berada di belakang Elias luar yang menghadap kaca pintu untuk mengetuk; yang dibaca penonton punggungnya dan tanda SECURITY, bukan wajahnya yang memang membelakangi kamera."
+    },
+    {
+      "shot": "s16",
+      "jenis": "muka-mepet",
+      "alasan": "Elias luar masuk dari tepi kiri mengulang kemunculan Elias di shot pembuka; wajahnya mepet tepi hanya selama ia menuju kursi, lalu menetap di komposisi meja yang sama."
+    },
+    {
+      "shot": "s04",
+      "jenis": "muka-mepet",
+      "alasan": "Wajah Elias di dalam hanya siluet mepet tepi bingkai di balik kaca pintu; subjek shot ini pengetuk di koridor dan titik ketukannya."
+    },
+    {
+      "shot": "s02",
+      "jenis": "depan-penuh",
+      "alasan": "Benda depan yang menutup sebagian layar adalah meja dan monitor dalam bidikan lewat bahu saat Elias membaca catatan; itu kedalaman ruangnya, bukan penghalang subjek."
+    },
+    {
+      "shot": "s02",
+      "jenis": "muka-terhalang",
+      "alasan": "Elias luar menunggu jauh di koridor timur di balik dinding pemisah; di shot ini ia memang belum boleh terlihat, hanya catatan di meja yang bercerita."
+    },
+    {
+      "shot": "s12",
+      "jenis": "kaki-meluncur",
+      "alasan": "Geseran kaki satu sentimeter pada sambungan putar ke jalan menuju pintu; tidak terbaca pada gambar."
+    },
+    {
+      "shot": "s13",
+      "jenis": "jalan-cepat",
+      "alasan": "Kedua Elias bergegas bertukar sisi pintu sebelum daun terkunci di antara mereka; langkah cepatnya memang dikejar bunyi kunci."
+    },
+    {
+      "shot": "s14",
+      "jenis": "tembus",
+      "alasan": "Lengan bawah kiri menyapu badan sendiri satu gambar saat meraih thumbturn dari samping pintu; sentuhannya sesaat dan tidak terbaca sebagai tembus pada gambar."
+    },
+    {
+      "shot": "s16",
+      "jenis": "kaki-meluncur",
+      "alasan": "Geseran kaki dua sentimeter saat badan menurunkan diri ke kursi mengulang pose pembuka; kaki memang menyesuaikan posisi duduknya."
+    },
+    {
+      "shot": "s03",
+      "jenis": "putar-cepat",
+      "alasan": "Elias berbalik cepat dari meja menuju pintu karena bunyi kunci terdengar dari sisi lain; putaran tergesanya memang reaksi kaget."
+    }
+  ]
+}

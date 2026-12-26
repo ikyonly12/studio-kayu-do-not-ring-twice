@@ -1,0 +1,8 @@
+node_modules/
+cache/
+out/
+__pycache__/
+cerita/*/suara/*.wav
+unduhan/
+.venv/
+venv/
