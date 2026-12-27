@@ -57,7 +57,7 @@ export default {
     const petiRoboh = new THREE.Group(); petiRoboh.position.set(0.48, 0, -7.8); root.add(petiRoboh);
     const peti1 = mesh(kotak(0.95, 0.55, 0.7, 0.025), kayu, root, [-0.62, 0.275, -7.8]); peti1.name = 'peti';
     const peti2 = mesh(kotak(0.9, 0.55, 0.68, 0.025), kayu, petiRoboh, [0, 0.275, 0]); peti2.name = 'peti-roboh';
-    for (const dx of [-0.45, 0.55]) mesh(kotak(0.98, 0.07, 0.73, 0.01), kayuGelap, root, [dx, 0.52, -7.8]);
+    for (const dx of [-0.45, 0.4]) mesh(kotak(0.98, 0.07, 0.73, 0.01), kayuGelap, root, [dx, 0.52, -7.8]);
     for (let i = 0; i < 6; i++)
       mesh(bola(0.09, 0.085, 0.09), bahan('#d98a3a', {}), root, [-0.75 + (i % 3) * 0.24, 0.62, -7.95 + Math.floor(i / 3) * 0.28]);
     // Tangga + platform.
@@ -139,7 +139,7 @@ export default {
         topiJatuh.visible = (d.topiJatuh ?? 0) > 0.5;
         // Tali: dari tiang ke titik jerat (pergelangan Bram) bila aktif, else menggantung.
         const a = new THREE.Vector3(-1.55, 2.5, 5.0);
-        const b = d.taliKe ? new THREE.Vector3(...d.taliKe) : new THREE.Vector3(-1.48, 1.25, 5.02);
+        const b = d.taliKe ? new THREE.Vector3(...d.taliKe) : new THREE.Vector3(-1.34, 0.8, 4.9);
         const arah = b.clone().sub(a), len = Math.max(0.05, arah.length());
         tali.position.copy(a.clone().add(b).multiplyScalar(0.5));
         tali.scale.set(1, len, 1);

@@ -1,2 +1,2 @@
-// s17: lebar arena ambil perisai tanah, Bram latar. Baseline ZIP aksi; kamera sisi barat garis kejar.
-export default () => () => ({ kamera: { pos: [-1.56, 1.88, 1.9], lihat: [-0.05, 0.95, 4.35], lensa: 54, fokus: [-0.05, 0.95, 4.35], bukaan: 0.012, genggam: 0 } });
+// s17: profil barat arena ditarik mundur dan lensa dilebarkan supaya muka Milo dan Bram sama-sama masuk bingkai dengan ruang tepi; kamera menjauh dari tiang tali. Baseline ZIP aksi.
+export default () => () => ({ kamera: { pos: [-1.95, 1.85, 4.55], lihat: [-0.05, 0.9, 4.5], lensa: 62, fokus: [-0.05, 0.9, 4.5], bukaan: 0.012, genggam: 0 } });

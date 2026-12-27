@@ -886,9 +886,134 @@
  },
  "abaikan": [
   {
+   "shot": "s09",
+   "jenis": "kaki-melayang",
+   "alasan": "Papan sempit melenting di bawah langkah lari Milo; celah 1,3 cm terbaca sebagai papan yang turun menahan beratnya, bukan kaki mengambang"
+  },
+  {
+   "shot": "s13",
+   "jenis": "muka-mepet",
+   "alasan": "Bram di tepi bingkai karena pusat shot adalah kotak yang terlepas dan berguling; ketegangan beat ini ada pada kotak, muka Bram tetap terbaca"
+  },
+  {
+   "shot": "s15",
+   "jenis": "kaki-melayang",
+   "alasan": "Kaki Bram baru menapak sesudah menginjak kotak dan Milo berlutut di bawahnya; celah 0,64 cm tidak terbaca pada skala shot ini"
+  },
+  {
+   "shot": "s15",
+   "jenis": "garis",
+   "alasan": "Potongan ke profil barat disengaja untuk segitiga Milo kotak Bram; arah hadap dan posisi kotak menjaga orientasi penonton tetap jelas"
+  },
+  {
    "shot": "s14",
-   "jenis": "benda-muncul",
-   "alasan": "Retak pada tutup kotak memang baru muncul karena injakan Bram di shot ini; itu akibat benturan yang terlihat, bukan benda yang berubah sendiri"
+   "jenis": "jalan-cepat",
+   "alasan": "Langkah Bram menuju kotak adalah serbuan pendek dalam beat injakan; kecepatan itu yang membuat injakan terasa mengancam, bukan jalan santai"
+  },
+  {
+   "shot": "s14",
+   "jenis": "benturan",
+   "alasan": "Injakan dan retak tutup kotak terlihat penuh di shot ini; potongan sesudahnya meneruskan akibatnya saat Milo berlutut meraih kotak"
+  },
+  {
+   "shot": "s16",
+   "jenis": "teks-muka",
+   "alasan": "Kata Run menimpa sebagian muka Milo pada beat napas; muka dan tatapannya ke kotak tetap terbaca dan teksnya adalah perintah Bram"
+  },
+  {
+   "shot": "s17",
+   "jenis": "tangan-melayang",
+   "alasan": "Tangan Milo sedang meraih dan mengangkat tutup peti jadi perisai; genggaman yang belum rapat terbaca sebagai proses mengangkat, bukan tangan berhenti kosong"
+  },
+  {
+   "shot": "s22",
+   "jenis": "putar-cepat",
+   "alasan": "Milo berbalik cepat dari Bram menuju kotak dan jalan pulang; putaran itu tanda keputusan berangkat, terbaca bersama gerakan mengambil kotak"
+  },
+  {
+   "shot": "s22",
+   "jenis": "tangan-melompat",
+   "alasan": "Tangan Milo menyambar kotak retak dan mendekapnya lagi; perpindahan cepat itu gerakan meraih dalam beat penyelamatan kotak, bukan pose yang berganti sendiri"
+  },
+  {
+   "shot": "s23",
+   "jenis": "muka-terhalang",
+   "alasan": "Lampion lorong melintas sebagian di depan muka Milo saat ia pincang berlari ke jendela; halangan 16 persen itu kedalaman pasar, mukanya tetap terbaca"
+  },
+  {
+   "shot": "s25",
+   "jenis": "muka-mepet",
+   "alasan": "Lina di kusen jendela memang dekat tepi bingkai serah terima; kotak dan tangan ayahnya jadi pusat, muka Lina tetap utuh terbaca"
+  },
+  {
+   "shot": "s25",
+   "jenis": "tangan-melayang",
+   "alasan": "Tangan Lina sedang menerima kotak retak dari ayahnya di ambang jendela; genggaman yang terbentuk terbaca sebagai serah terima, bukan tangan kosong"
+  },
+  {
+   "shot": "s25",
+   "jenis": "tembus",
+   "alasan": "Lengan Milo menekan badannya 2,28 cm saat mendekap dan menyerahkan kotak; kontak itu akibat dekap erat kotak obat, bukan tembus benda lain"
+  },
+  {
+   "shot": "s26",
+   "jenis": "garis",
+   "alasan": "Lebar akhir kembali ke sisi arena supaya Bram terjerat dan ayah anak di jendela terbaca sekaligus; susunan ruangnya menutup cerita dengan jelas"
+  },
+  {
+   "shot": "s10",
+   "jenis": "muka-mepet",
+   "alasan": "Kamera close rendah mengunci kaki Milo yang mendarat miring dan pincang; Bram yang melompat menyusul di papan memang masuk dari tepi bingkai sebagai ancaman latar, beat ini soal pergelangan Milo bukan muka Bram"
+  },
+  {
+   "shot": "s19",
+   "jenis": "tembus",
+   "alasan": "Lengan Milo menyapu tepi tutup peti yang baru dilepas saat ia berbalik meraih tali; kontak sesaat itu bagian dari gerakan melawan, bukan tembus benda diam"
+  },
+  {
+   "shot": "s20",
+   "jenis": "tembus",
+   "alasan": "Betis Milo menyentuh kotak retak di lantai saat ia berlari menarik tali jerat; sentuhan satu frame itu lintasan kaki di arena sempit yang sama"
+  },
+  {
+   "shot": "s22",
+   "jenis": "muka-terhalang",
+   "alasan": "Bram terjerat di latar tertutup gerobak dan tali saat Milo berbalik mengambil kotak; beat ini kemenangan Milo, Bram memang sudah terkunci di belakang"
+  },
+  {
+   "shot": "s22",
+   "jenis": "kamera-menempel",
+   "alasan": "Kamera tracking mengikuti Milo melewati tiang lampion lorong sempit; kedekatan sesaat itu kedalaman pasar dan kamera tidak menembus tiangnya"
+  },
+  {
+   "shot": "s19",
+   "jenis": "garis",
+   "alasan": "Kamera berpindah sisi mengikuti Milo yang berbalik melawan Bram; perubahan sisi itu menandai patahan arah lari menjadi lawan yang memang inti cerita"
+  },
+  {
+   "shot": "s23",
+   "jenis": "arah-layar",
+   "alasan": "Milo berbalik dari arena menuju jendela rumah sesudah mengambil kotak; arah layar berubah karena tujuannya berubah dari melawan menjadi pulang"
+  },
+  {
+   "shot": "s07",
+   "jenis": "putar-cepat",
+   "alasan": "Bram berputar cepat sesudah menabrak peti roboh lalu mengarah ke tangga; kecepatan putar itu akibat benturan dan kepanikan mengejar, bukan putaran santai"
+  },
+  {
+   "shot": "s08",
+   "jenis": "kaki-meluncur",
+   "alasan": "Bram mulai menaiki tangga sempit mengejar Milo di platform; kaki kirinya bergeser mencari pijakan anak tangga pertama"
+  },
+  {
+   "shot": "s05",
+   "jenis": "benturan",
+   "alasan": "Benturan Milo mendarat di peti terbaca dari lompatan dan peti yang bergoyang; latar kios memang menutup titik kontak sesaat"
+  },
+  {
+   "shot": "s06",
+   "jenis": "potongan-kembar",
+   "alasan": "Potongan s05 ke s06 meneruskan arah kejar yang sama dari sudut lorong; kesinambungan arah itu menjaga penonton tidak kehilangan Milo dan Bram"
   }
  ]
 }

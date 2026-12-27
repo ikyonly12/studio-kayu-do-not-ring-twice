@@ -1,0 +1,44 @@
+{
+ "oleh": "sesi terpisah",
+ "kode": 133,
+ "genre": "aksi",
+ "cerita": "Seorang anak berbaju hijau kebiruan dan bertopi oranye membawa kotak putih bertanda palang merah melewati pasar malam, sementara seorang pria berbaju merah-hitam mengikutinya dan menghadangnya di antara lapak buah. Anak itu berlari, memanjat lapak, menjatuhkan lalu mengambil kembali kotaknya, kemudian berhenti melarikan diri dan menghadapi pria tersebut. Mereka berkelahi memakai tongkat panjang sampai pria itu terdesak dan jatuh. Setelah itu anak tersebut membawa kotak obat ke jendela terang, tempat seorang anak perempuan berbaju kuning menunggu, lalu menyerahkan kotak itu kepadanya.",
+ "nilai": {
+  "struktur": {
+   "angka": 4,
+   "bukti": "Alur terbaca: dihadang gambar 1-2, dikejar 4-8, konfrontasi 16-18, perkelahian 20-23, kotak diserahkan 25-26; gambar 3 dan 14 minim informasi"
+  },
+  "blocking": {
+   "angka": 3,
+   "bukti": "Jarak pengejaran terbaca gambar 6-8, berhadapan 16-18; gambar 12 dan 15 didominasi punggung kepala"
+  },
+  "akting": {
+   "angka": 3,
+   "bukti": "Ekspresi cemas gambar 2 dan 10, sikap menantang 16, pose berkelahi 21 dan 23; pose lari/memanjat 5 dan 9 kaku"
+  },
+  "kamera": {
+   "angka": 4,
+   "bukti": "Lebar pasar berlampion 7 dan 18, sudut tinggi 4 dan 20, dekat 2 dan 25, sudut rendah 9"
+  },
+  "lensa": {
+   "angka": 3,
+   "bukti": "Fokus kotak dan tokoh jelas gambar 10, 17, 25; gambar 3 kosong terpotong, wajah awal gelap"
+  },
+  "cahaya": {
+   "angka": 4,
+   "bukti": "Kontras hijau kebiruan, topi oranye, lampion kuning gambar 7, 18, 23; jendela terang 24-26; gambar 1-6 terlalu gelap"
+  },
+  "tempo": {
+   "angka": 3,
+   "bukti": "Pengejaran ke perkelahian meningkat 16-23; gambar 5-8 mengulang suasana pasar, penutup 26 hampir identik"
+  },
+  "bahan": {
+   "angka": 4,
+   "bukti": "Kotak palang merah konsisten gambar 1, 10, 17, 25; lapak kayu, lampion, kabut malam 7 dan 18; buah generik"
+  },
+  "payoff": {
+   "angka": 4,
+   "bukti": "Anak perempuan muncul jendela 24, terkejut 25, menerima kotak 26; pengulangan gambar terakhir mengurangi ketegasan"
+  }
+ }
+}

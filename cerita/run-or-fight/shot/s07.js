@@ -1,2 +1,2 @@
-// s07: diam: Bram foreground, Milo naik tangga latar. Baseline ZIP aksi; kamera sisi barat garis kejar.
-export default () => () => ({ kamera: { pos: [-1.5, 1.12, -9.95], lihat: [-0.05, 1.02, -6.35], lensa: 48, fokus: [-0.05, 1.02, -6.35], bukaan: 0.012, genggam: 0 } });
+// s07: lebar diam barat daya ditarik mundur ke tengah lorong, lensa 60: Bram masuk bingkai utuh dari timur, menyeberang ke kaki tangga sambil berteriak, Milo naik tangga di tengah latar; kios barat dan peti tidak lagi menutup depan. Baseline ZIP aksi; kamera sisi barat garis kejar.
+export default () => () => ({ kamera: { pos: [-1.05, 1.45, -11.05], lihat: [0.2, 0.95, -6.4], lensa: 60, fokus: [0.2, 0.95, -6.4], bukaan: 0.012, genggam: 0 } });

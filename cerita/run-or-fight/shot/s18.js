@@ -1,2 +1,2 @@
-// s18: statis barat laut pukulan menghantam perisai, wajah Bram terlihat; garis sengaja dipatahkan saat Milo melawan. Baseline ZIP aksi; kamera sisi barat garis kejar.
-export default () => () => ({ kamera: { pos: [-1.45, 1.6, 6.1], lihat: [0.1, 1.05, 4.35], lensa: 46, fokus: [0.1, 1.05, 4.35], bukaan: 0.012, genggam: 0 } });
+// s18: diam pukulan lebar dari utara-barat laut, beda sudut jelas dari profil s17: Milo kiri, tutup peti di tengah, Bram kanan menghadap kamera, kedua muka jauh dari tepi bingkai; garis kamera ke muka Bram lewat utara perisai sehingga muka tidak tertutup tutup. Baseline ZIP aksi; kamera sisi barat garis Milo-Bram.
+export default () => () => ({ kamera: { pos: [-1.0, 1.8, 7.6], lihat: [-0.1, 0.98, 4.45], lensa: 64, fokus: [-0.1, 0.98, 4.45], bukaan: 0.012, genggam: 0 } });
