@@ -1,5 +1,20 @@
 # Suara dan teks layar
 
+## OVERRIDE LOKAL — MENGALAHKAN TEKS LAIN DI PAKET INI
+
+Aturan lokal pengguna di bawah ini **mengalahkan** setiap teks lain di paket ini bila bertentangan (termasuk gerbang STOP, pilihan mesin suara, dan contoh perintah render):
+
+1. **Suara hanya TTS bawaan Muse.** Phonon dan ElevenLabs **dilarang** untuk gaya ini, walau panduan/prompt lama menawarkannya. Satu suara bawaan per tokoh, cocok gender/umur/watak; anak tidak memakai suara dewasa.
+2. **Persetujuan cerita = swarm sampai jadi.** Begitu cerita/naskah disetujui pengguna, produksi jalan terus sampai video selesai **tanpa STOP still sheet dan tanpa STOP animatic**. Still dan animatic tetap dibuat dan dinilai sendiri secara internal; yang dihapus hanya berhenti menunggu persetujuan di tengah. Pertanyaan sampingan tidak menghentikan produksi. Mengunggah ke mana pun tetap perlu perintah eksplisit terpisah.
+3. **Tidak ada worker idle.** Worker yang selesai langsung dialihkan koordinator ke tugas independen berikutnya; tidak ada satu worker bekerja sendirian sementara yang lain menunggu. Satu berkas tetap tidak ditulis dua worker.
+4. **Still P0 awal, sebelum rincian.** Begitu semua shot berdiri kasar, jalankan `node alat/lihat.mjs --cerita <id> --p0` (dan/atau `node alat/pratinjau.mjs --cerita <id> --p0`): shot berisiko pintu, catatan/teks, monitor, kontak/tembus, hook, dan payoff diperiksa dari `lembar-p0.png` + checklist `p0.md` (orientasi pintu, teks terbalik, ukuran monitor, tembus). Alat tidak menilai gambar; mata yang menjawab checklist. P0 terbuka = perbaiki blocking/kamera/bendanya sekarang, jangan lanjut ke rincian.
+5. **Checker penuh maks 2 kali** per episode (`alat/periksa.mjs` tanpa `--naskah-saja`/`--susunan`): sekali untuk menemukan, sekali untuk membuktikan sesudah perbaikan terkumpul. Di antaranya pakai `--naskah-saja`, `--susunan`, `--shot`, dan still P0. Mengulang checker penuh tanpa perubahan berarti bocor waktu.
+6. **Render final di GitHub Actions, 40 shard**: `node alat/github.mjs --cerita <id> --izin "<kata pengguna>" --mesin 40 --menit 4`. Antrean **lintas-produksi**: produksi yang siap duluan render duluan, yang lain menunggu sambil mengerjakan tugas swarm lain; jangan menabrakkan dua render dan jangan memakai default shard lebih kecil.
+7. **Bypass final dikunci prosedural.** `--shot` dan `--cicil` pada `alat/film.mjs --mutu final` **dilarang** dipakai membuat frame final sebelum matriks, penilai, dan gerbang internal lain lulus untuk versi gambar yang sama. `--shot` final hanya untuk mengukur waktu satu shot sesudah gerbang lulus; `--cicil` tidak dipakai untuk mendahului gerbang atau persetujuan apa pun.
+8. **Stop 90 menit.** Bila produksi melewati 90 menit dari persetujuan cerita, potong semua pekerjaan non-P0 (rincian, putaran nilai ulang, laporan tambahan) dan selesaikan jalur kritis: P0 bersih, suara terkunci, checker penuh kedua, render 40 shard, QC akhir. Sebutkan sebab keterlambatan dari log waktu, bukan karangan.
+9. **Jalan cepat alternatif** bila swarm penuh tidak tersedia: satu koordinator menjalankan urutan yang sama tanpa worker paralel — still P0 awal, `pratinjau --p0`, checker penuh maks 2 kali, GitHub 40 shard antre lintas-produksi, stop 90 menit memotong non-P0. Tetap tanpa STOP still/animatic sesudah persetujuan cerita, dan tetap hanya TTS bawaan Muse.
+
+
 Perintah dan tabel bunyi kata ada di `6-TEKNIS.md` bagian 5 dan 6. Berkas ini menjelaskan cara memutuskannya.
 
 ## Berkas yang diterima
@@ -18,7 +33,7 @@ Bila rekaman memuat musik atau dua orang berbicara bersamaan, gerak mulutnya tid
 | Watak | Pilih dari satu kalimat tersulitnya, bukan dari kalimat perkenalan |
 | Pembeda | Narator dan semua tokoh harus bisa dibedakan dengan mata tertutup |
 
-Suara gratis: `python -m mesin.suara.phonon --daftar` menampilkan nama dan gambarannya. Bahasa Inggris saja. Gunakan nama dari keterangan suaranya, jangan menebak. Meniru suara orang nyata dilarang tanpa izinnya.
+Suara hanya dari TTS bawaan Muse (lihat OVERRIDE LOKAL di atas); Phonon dan ElevenLabs dilarang. Gunakan nama suara bawaan dari daftar yang tersedia, jangan menebak. Meniru suara orang nyata dilarang tanpa izinnya.
 
 Sesudah dipasang, laporkan nama suara dan seed tiap tokoh kepada pengguna, dan sebut ucapan yang memuat nama asing atau emosi kuat untuk didengar lebih dulu.
 

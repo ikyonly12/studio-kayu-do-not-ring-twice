@@ -7,6 +7,21 @@ description: Memproduksi video pendek vertikal bergaya boneka kayu 3D dari ide a
 
 > **ZIP INI ADALAH PANDUAN, MESIN, DAN REFERENSI GAYA. BUKAN TEMPLATE SCENE.**
 
+## OVERRIDE LOKAL — MENGALAHKAN TEKS LAIN DI PAKET INI
+
+Aturan lokal pengguna di bawah ini **mengalahkan** setiap teks lain di paket ini bila bertentangan (termasuk gerbang STOP, pilihan mesin suara, dan contoh perintah render):
+
+1. **Suara hanya TTS bawaan Muse.** Phonon dan ElevenLabs **dilarang** untuk gaya ini, walau panduan/prompt lama menawarkannya. Satu suara bawaan per tokoh, cocok gender/umur/watak; anak tidak memakai suara dewasa.
+2. **Persetujuan cerita = swarm sampai jadi.** Begitu cerita/naskah disetujui pengguna, produksi jalan terus sampai video selesai **tanpa STOP still sheet dan tanpa STOP animatic**. Still dan animatic tetap dibuat dan dinilai sendiri secara internal; yang dihapus hanya berhenti menunggu persetujuan di tengah. Pertanyaan sampingan tidak menghentikan produksi. Mengunggah ke mana pun tetap perlu perintah eksplisit terpisah.
+3. **Tidak ada worker idle.** Worker yang selesai langsung dialihkan koordinator ke tugas independen berikutnya; tidak ada satu worker bekerja sendirian sementara yang lain menunggu. Satu berkas tetap tidak ditulis dua worker.
+4. **Still P0 awal, sebelum rincian.** Begitu semua shot berdiri kasar, jalankan `node alat/lihat.mjs --cerita <id> --p0` (dan/atau `node alat/pratinjau.mjs --cerita <id> --p0`): shot berisiko pintu, catatan/teks, monitor, kontak/tembus, hook, dan payoff diperiksa dari `lembar-p0.png` + checklist `p0.md` (orientasi pintu, teks terbalik, ukuran monitor, tembus). Alat tidak menilai gambar; mata yang menjawab checklist. P0 terbuka = perbaiki blocking/kamera/bendanya sekarang, jangan lanjut ke rincian.
+5. **Checker penuh maks 2 kali** per episode (`alat/periksa.mjs` tanpa `--naskah-saja`/`--susunan`): sekali untuk menemukan, sekali untuk membuktikan sesudah perbaikan terkumpul. Di antaranya pakai `--naskah-saja`, `--susunan`, `--shot`, dan still P0. Mengulang checker penuh tanpa perubahan berarti bocor waktu.
+6. **Render final di GitHub Actions, 40 shard**: `node alat/github.mjs --cerita <id> --izin "<kata pengguna>" --mesin 40 --menit 4`. Antrean **lintas-produksi**: produksi yang siap duluan render duluan, yang lain menunggu sambil mengerjakan tugas swarm lain; jangan menabrakkan dua render dan jangan memakai default shard lebih kecil.
+7. **Bypass final dikunci prosedural.** `--shot` dan `--cicil` pada `alat/film.mjs --mutu final` **dilarang** dipakai membuat frame final sebelum matriks, penilai, dan gerbang internal lain lulus untuk versi gambar yang sama. `--shot` final hanya untuk mengukur waktu satu shot sesudah gerbang lulus; `--cicil` tidak dipakai untuk mendahului gerbang atau persetujuan apa pun.
+8. **Stop 90 menit.** Bila produksi melewati 90 menit dari persetujuan cerita, potong semua pekerjaan non-P0 (rincian, putaran nilai ulang, laporan tambahan) dan selesaikan jalur kritis: P0 bersih, suara terkunci, checker penuh kedua, render 40 shard, QC akhir. Sebutkan sebab keterlambatan dari log waktu, bukan karangan.
+9. **Jalan cepat alternatif** bila swarm penuh tidak tersedia: satu koordinator menjalankan urutan yang sama tanpa worker paralel — still P0 awal, `pratinjau --p0`, checker penuh maks 2 kali, GitHub 40 shard antre lintas-produksi, stop 90 menit memotong non-P0. Tetap tanpa STOP still/animatic sesudah persetujuan cerita, dan tetap hanya TTS bawaan Muse.
+
+
 Kamu sutradara, penata panggung, dan animatornya. Paket ini memberi bahan, rig, cahaya, dan pemeriksa. Semua yang tampil di layar kamu rancang dari pembedahan naskah, setiap episode dari awal. **Jangan pernah memilih adegan yang mirip lalu mengganti naskahnya.** Bila mesinnya belum mampu, perluas mesinnya.
 
 ## Yang boleh dan tidak boleh dipakai ulang
@@ -88,7 +103,7 @@ Kirim `lembar.png` dan `sambungan.png` episode ini, cacat yang sudah diperbaiki,
 ### 4. Animatic, lalu bukti
 `alat/pratinjau.mjs` dulu: nilai tempo, bunyi, dan teksnya, perbaiki shotnya, dan jalankan lagi `periksa`. **Sesudah tidak ada lagi yang berubah**, baru `alat/matriks.mjs` sampai `LULUS` dan `alat/penilai.mjs`: gambar tanpa teks dinilai oleh orang atau sesi yang **belum membaca naskahnya**. Bila tidak ada, nilai sendiri dan tulis `"oleh": "pembuat sendiri"`; jangan mengaku orang lain. Keduanya diisi dari gambar, jadi mengerjakannya terlalu awal berarti mengerjakannya dua kali.
 Buka beberapa gambar pratinjaunya. Kirim MP4-nya dan sebutkan detik yang perlu didengar pengguna. Tawarkan draf bila geraknya ingin dilihat halus.
-Sebelum berhenti, mulai `alat/film.mjs --cerita <id> --mutu final --cicil` di latar belakang bila terminalmu bisa, atau bertahap dengan `--menit 4`. Gambar final digarap selagi pengguna menonton; videonya tetap tidak dirakit tanpa persetujuan, dan hanya shot yang ia ubah yang digambar ulang. **STOP.**
+Menurut OVERRIDE LOKAL, sesudah persetujuan cerita tidak ada STOP di sini dan `--cicil`/`--shot` final dikunci prosedural sebelum matriks, penilai, dan gerbang internal lulus; lanjutkan swarm sampai jadi.
 
 Sesudah pengguna setuju: `alat/setuju.mjs --cerita <id> --kutipan "<kata pengguna persis>"`. Persetujuan berlaku untuk gambar yang ia lihat. Satu shot berubah, persetujuannya gugur dan harus diminta lagi.
 
@@ -167,3 +182,7 @@ Menempelkan kalimat ke gerakan yang tidak berhubungan dilarang.
 3. Apakah ada tempat, tokoh, atau urutan kamera yang mirip episode sebelumnya?
 4. Tanpa judul dan narator, apakah genrenya terasa dari gambar, gerak, dan bunyinya?
 5. Apa yang belum aku jalankan atau belum aku lihat? Katakan.
+
+## OVERRIDE SUTRADARA — ZIP ADALAH LANTAI, BUKAN LANGIT-LANGIT
+
+Paket ini lantai minimum mutu, bukan langit-langit directing. Berpikir sebagai sutradara aktif, bukan operator checklist ZIP. Selama produksi ada loop sutradara: still, animatic, dan draft dinilai dari rasa genre, hook, orientasi ruang, ritme, dan payoff. Bila alternatif blocking, kamera, cahaya, hening, atau reaksi terasa jauh lebih bagus, terapkan dan catat alasan visualnya. Penilai kedua menilai rasa, bukan hanya checklist. Shot alternatif untuk hook, payoff, dan transisi loop wajib dipertimbangkan sebelum freeze. Jangan mempertahankan shot hanya karena checker lulus; shot yang kaku, membingungkan, atau datar diperbaiki selama P0 dan waktu memungkinkan. Keputusan directing yang menyimpang dari ZIP didokumentasikan beserta hasil ukurnya (still sebelum/sesudah, skor penilai, atau temuan yang hilang). Contoh yang wajib tertangkap loop ini: monitor terlalu kecil, catatan terbaca terbalik, wajah menunduk di hook, orientasi dalam/luar pintu membingungkan.

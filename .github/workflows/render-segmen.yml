@@ -1,0 +1,55 @@
+name: render-segmen
+run-name: ${{ inputs.cerita }} segmen ${{ inputs.mesin }} shard
+on:
+  workflow_dispatch:
+    inputs:
+      cerita: { description: Folder di cerita/, required: true, type: string }
+      mesin: { description: Jumlah shard (1-40), default: '40', type: string }
+      daftar: { description: 'Resume: JSON rentang [[mulai,selesai],...]. Kosong = semua', default: '', type: string }
+permissions: { contents: read }
+concurrency: { group: 'render-segmen-${{ inputs.cerita }}', cancel-in-progress: false }
+env: { CERITA: '${{ inputs.cerita }}', MESIN: '${{ inputs.mesin }}', DAFTAR: '${{ inputs.daftar }}' }
+jobs:
+  rencana:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs: { shard: '${{ steps.r.outputs.shard }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg python3-numpy python3-scipy python3-pil
+      - run: npm install --no-audit --no-fund
+      - run: node alat/periksa.mjs --cerita "$CERITA" --naskah-saja
+      - run: node alat/film.mjs --cerita "$CERITA" --mutu final --tanpa-suara --cek-gerbang
+      - id: r
+        run: |
+          node alat/rencana-segmen.mjs --cerita "$CERITA" --mesin "$MESIN" --daftar "$DAFTAR" --keluar rencana > rencana/ringkas.json
+          echo "shard=$(node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync("rencana/plan.json","utf8")).shard))')" >> "$GITHUB_OUTPUT"
+          cat rencana/plan.json
+      - uses: actions/upload-artifact@v7
+        with: { name: rencana, path: rencana, retention-days: 3, if-no-files-found: error, compression-level: 0 }
+  shard:
+    needs: rencana
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 40, matrix: { s: '${{ fromJson(needs.rencana.outputs.shard) }}' } }
+    env: { MULAI: '${{ matrix.s.mulai }}', SELESAI: '${{ matrix.s.selesai }}', IDX: '${{ matrix.s.i }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri ffmpeg python3-numpy python3-scipy python3-pil
+      - run: npm install --no-audit --no-fund
+      - uses: actions/download-artifact@v7
+        with: { name: rencana, path: rencana }
+      - run: |
+          mkdir -p seg
+          nama=$(printf 'seg-%02d-%d-%d' "$IDX" "$MULAI" "$SELESAI")
+          node alat/film.mjs --cerita "$CERITA" --mutu final --tanpa-suara --rentang "$MULAI:$SELESAI" --segmen "seg/$nama.mp4" --teks-json rencana/teks.json
+          cp rencana/plan.json "seg/$nama.plan.json"
+          (cd seg && sha256sum "$nama.mp4" "$nama.mp4.json" "$nama.plan.json" > "$nama.sha256")
+          tar -cf "$nama.tar" -C seg "$nama.mp4" "$nama.mp4.json" "$nama.plan.json" "$nama.sha256"
+          ls -lh "$nama.tar"
+      - uses: actions/upload-artifact@v7
+        with: { name: 'shard-${{ matrix.s.i }}', path: '*.tar', retention-days: 3, if-no-files-found: error, compression-level: 0 }

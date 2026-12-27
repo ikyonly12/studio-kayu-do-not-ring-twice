@@ -24,11 +24,101 @@ export function tandai(K, tekan, narator) { if (Array.isArray(tekan)) { for (con
 export function frasaShot(s, C, fps, tahan = 0.35) { const batas = s.frame + Math.ceil(Math.max(0, ...s.ucapan.map((u) => u.di + u.detik - s.lama)) * fps), o = s.ucapan.flatMap((u) => { const x = C?.ucapan?.find((q) => q.id === u.id); return frasa(tandai(waktuKata(u, fps), x?.tekan, u.siapa === 'narator')).map((K) => ({ ucapan: u.id, siapa: u.siapa, suara: u.siapa === 'narator' ? 'narator' : 'tokoh', text: K.map((k) => k.t).join(' '), kata: K.map((k) => ({ t: k.t, in: Math.max(-s.dari, Math.round((u.di + k.mulai) * fps) - 1), ...(k.tekan && { tekan: true }) })), out: Math.round((u.di + K.at(-1).akhir) * fps) })); }).sort((a, b) => a.kata[0].in - b.kata[0].in);
   o.forEach((x, i) => { x.in = x.kata[0].in; x.out = Math.max(x.in + 1, Math.min(o[i + 1]?.kata[0].in ?? batas, x.out + Math.round(tahan * fps), batas)); }); return o; }
 // Letak muka, tangan, dan benda tiap 1/8 detik. Disimpan di out/<id>/letak, dihitung ulang hanya bila shotnya berubah.
-// Sidik satu shot: berubah bila mesin, dunia, tokoh, berkas shot, atau jadwalnya berubah
+// Sidik satu shot: hanya dependency yang benar-benar dipakai shot itu.
+// - mesin dan berkas bersama episode (selain di bawah) mengikat semua shot.
+// - dunia.js/tokoh.js diiris per kunci ekspor: pembuka berkas (TITIK, fungsi
+//   pembantu bersama) mengikat semua, entri tempat/tokoh hanya shot yang
+//   memakai tempat (termasuk tempatLain) atau tokoh itu. Bila bentuk ekspornya
+//   tidak terbaca, seluruh berkas mengikat semua (fallback aman).
+// - adegan bersama diiris per baris: baris tanpa rujukan S.<shot> (pembantu,
+//   tabel titik, struktur return) mengikat semua; baris berujukan S.sXX
+//   mengikat sXX sampai satu shot sesudah rujukan berikutnya dalam blok yang
+//   sama, karena keadaan (tangan, tatapan, segmen) terbawa maju sampai entri
+//   berikutnya menimpanya. Baris deklarasi (const/let/var/function) yang
+//   berujukan shot mengikat semua, sebab nilainya bisa dipakai blok lain.
+//   Mengubah baris shot akhir karena itu tidak lagi membatalkan cache shot
+//   awal; mengubah baris bersama tetap membatalkan semuanya.
+// - objek adegan di jadwal dipersempit: ucapan adegan lain yang tidak
+//   tumpang-tindih jendela shot ini dan awal shot lain tidak ikut sidik.
+//   Panjang total adegan tetap ikut (A.lama dipakai garis waktu adegan).
+// Fallback selalu ke arah mengikat lebih banyak, tidak pernah lebih sedikit:
+// irisan yang gagal dibaca = berkas utuh untuk semua shot.
 const isi = (h, p) => { if (!fs.existsSync(p)) return; if (fs.statSync(p).isDirectory()) { for (const e of fs.readdirSync(p).sort()) if (p !== 'mesin' || e !== 'suara') isi(h, path.join(p, e)); } else if (/\.(m?js|json)$/.test(p)) h.update(fs.readFileSync(p, 'utf8').replaceAll('\r\n', '\n')); }, dasar = new Map();
+const bacaTeks = (p) => { try { return fs.readFileSync(p, 'utf8').replaceAll('\r\n', '\n'); } catch { return null; } };
+// Pindai kurung dengan melewati string, template, dan komentar.
+function pindaiKurung(teks, mulai) { let dalam = 0;
+  for (let i = mulai; i < teks.length; i++) { const c = teks[i], n = teks[i + 1];
+    if (c === '/' && n === '/') { i = teks.indexOf('\n', i); if (i < 0) break; continue; }
+    if (c === '/' && n === '*') { i = teks.indexOf('*/', i + 2) + 1; continue; }
+    if (c === "'" || c === '"' || c === '`') { for (i++; i < teks.length && teks[i] !== c; i++) if (teks[i] === '\\') i++; continue; }
+    if (c === '{' || c === '[' || c === '(') dalam++;
+    else if (c === '}' || c === ']' || c === ')') { dalam--; if (!dalam) return i; } }
+  return -1; }
+// Iris "export default { kunci: nilai, ... }": pembuka+penutup berkas selalu
+// ikut, entri hanya yang kuncinya dipakai. null bila tidak terbaca.
+export function irisEkspor(teks, kunciDipakai) { if (teks === null) return null;
+  const m = teks.match(/export\s+default\s*\{/); if (!m) return null;
+  const awal = m.index + m[0].length - 1, akhir = pindaiKurung(teks, awal); if (akhir < 0) return null;
+  const entri = new Map(); let i = awal + 1;
+  while (i < akhir) { while (i < akhir && /[\s,]/.test(teks[i])) i++;
+    if (teks[i] === '/' && teks[i + 1] === '/') { i = teks.indexOf('\n', i); if (i < 0) break; continue; }
+    if (teks[i] === '/' && teks[i + 1] === '*') { i = teks.indexOf('*/', i + 2) + 2; continue; }
+    if (i >= akhir) break;
+    const km = teks.slice(i, akhir).match(/^(?:'([^']+)'|"([^"]+)"|(\w+))\s*:/); if (!km) return null;
+    const kunci = km[1] ?? km[2] ?? km[3]; let j = i + km[0].length, dalam = 0;
+    for (; j < akhir; j++) { const c = teks[j];
+      if (c === "'" || c === '"' || c === '`') { for (j++; j < akhir && teks[j] !== c; j++) if (teks[j] === '\\') j++; continue; }
+      if (c === '/' && teks[j + 1] === '/') { j = teks.indexOf('\n', j); continue; }
+      if (c === '/' && teks[j + 1] === '*') { j = teks.indexOf('*/', j + 2) + 1; continue; }
+      if ('{[('.includes(c)) dalam++;
+      else if ('}])'.includes(c)) dalam--;
+      else if (c === ',' && !dalam) break; }
+    entri.set(kunci, teks.slice(i, j)); i = j + 1; }
+  if ([...kunciDipakai].some((k) => !entri.has(k))) return null;
+  return [teks.slice(0, awal), ...[...kunciDipakai].sort().map((k) => entri.get(k)), teks.slice(akhir)].join('\n'); }
+// Iris berkas adegan untuk satu shot (lihat aturan di kepala bagian ini).
+export function irisAdegan(teks, urutanShot, shotId) { if (teks === null) return null;
+  const idx = new Map(urutanShot.map((id, i) => [id, i])), saya = idx.get(shotId);
+  if (saya === undefined) return teks;
+  const rujukan = (baris) => [...baris.matchAll(/\bS\.(\w+)/g), ...baris.matchAll(/'(\w+)'/g)]
+    .map((m) => idx.get(m[1])).filter((v) => v !== undefined);
+  const keluar = [];
+  for (const blok of teks.split(/\n\s*\n/)) { const baris = blok.split('\n'), ref = baris.map(rujukan);
+    baris.forEach((b, i) => { const r = ref[i];
+      if (!r.length || /^\s*(const|let|var|function)\b/.test(b)) { keluar.push(b); return; }
+      const dari = Math.min(...r);
+      let berikut = urutanShot.length - 1;
+      for (let j = i + 1; j < baris.length; j++) if (ref[j].length) { berikut = Math.min(urutanShot.length - 1, Math.min(...ref[j]) + 1); break; }
+      if (saya >= dari && saya <= Math.max(berikut, Math.max(...r))) keluar.push(b); }); }
+  return keluar.join('\n'); }
 // Tokoh dan tempat yang dipecah menjadi tokoh/<id>.js dan dunia/<id>.js hanya mengikat shot yang memakainya. Berkas lain di folder itu, dan semuanya bila adegannya mengambil dari tokoh.js atau dunia.js, mengikat semua shot
 const pecahan = (d, s) => { const L = []; for (const [f, pakai] of [['tokoh', s.tokoh], ['dunia', [s.tempat]]]) { const dir = path.join(d, f); if (!fs.existsSync(dir)) continue; const B = fs.readdirSync(dir).filter((e) => /\.m?js$/.test(e)).sort(), nama = (e) => e.replace(/\.m?js$/, ''), teks = (p) => { try { return fs.readFileSync(p, 'utf8'); } catch { return ''; } }, induk = teks(path.join(d, `${f}.js`)), kode = [path.join(d, 'shot', s.id + '.js'), ...(s.adegan ? [path.join(d, 'adegan', s.adegan.id + '.js')] : [])].map(teks).join('\n'), semua = new RegExp(`['"]\\.\\./${f}\\.js['"]`).test(kode) || s.adegan?.tempatLain, ambil = new Set(semua ? B : B.filter((e) => pakai.includes(nama(e)) || !new RegExp(`\\./${f}/${e.replaceAll('.', '\\.')}['"]`).test(induk) || new RegExp(`${f}/${e.replaceAll('.', '\\.')}['"]`).test(kode))); for (let n = -1; n !== ambil.size; ) { n = ambil.size; for (const e of [...ambil]) for (const x of B) if (!ambil.has(x) && new RegExp(`\\./${x.replaceAll('.', '\\.')}['"]`).test(teks(path.join(dir, e)))) ambil.add(x); } L.push(...[...ambil].sort().map((e) => path.join(dir, e))); for (const e of fs.readdirSync(dir)) if (!B.includes(e)) L.push(path.join(dir, e)); } return L; };
-export function sidikShot(id, s, lain) { const d = folder(id); if (!dasar.has(id)) { const h = crypto.createHash('sha1'); isi(h, 'mesin'); isi(h, 'mesin/suara/jejak.mjs'); for (const e of fs.readdirSync(d).sort()) if (!['shot', 'adegan', 'suara', 'bunyi', 'cerita.json', 'bunyi-kata.json', 'matriks.json', 'bukti.json', 'penilai.json', 'keadaan.json', 'bukti', 'naskah.txt', 'tokoh', 'dunia'].includes(e)) isi(h, path.join(d, e)); dasar.set(id, h); } const h = dasar.get(id).copy(); for (const f of pecahan(d, s)) { h.update(path.basename(f)); isi(h, f); } isi(h, path.join(d, 'shot', s.id + '.js')); if (s.adegan) isi(h, path.join(d, 'adegan', s.adegan.id + '.js')); return h.update(JSON.stringify([s.tempat, s.tokoh, s.frame, s.ucapan, s.adegan, s.serta, lain])).digest('hex').slice(0, 12); }
+// Dependency satu shot, untuk integrator dan uji: berkas utuh yang mengikat,
+// irisan yang dipakai, dan fallback yang terjadi.
+export function dependensiShot(id, s) { const d = folder(id), fallback = [];
+  let urutan = s.adegan?.shot ? Object.keys(s.adegan.shot) : null;
+  if (!urutan) { try { urutan = JSON.parse(fs.readFileSync(path.join(d, 'cerita.json'), 'utf8')).shot.map((x) => x.id); } catch { urutan = [s.id]; } }
+  const iris = (berkas, kunci) => { const teks = bacaTeks(path.join(d, berkas));
+    if (teks === null) { fallback.push(`${berkas} tidak ada`); return null; }
+    const hasil = irisEkspor(teks, new Set(kunci));
+    if (hasil === null) fallback.push(`${berkas}: ekspor tidak terbaca per kunci, berkas utuh mengikat semua shot`);
+    return hasil ?? teks; };
+  const dunia = iris('dunia.js', [s.tempat, ...(s.adegan?.tempatLain ?? [])]);
+  const tokoh = iris('tokoh.js', s.tokoh ?? []);
+  let adegan = null;
+  if (s.adegan) { const teks = bacaTeks(path.join(d, 'adegan', s.adegan.id + '.js'));
+    if (teks === null) fallback.push(`adegan/${s.adegan.id}.js tidak ada`);
+    else adegan = irisAdegan(teks, urutan, s.id); }
+  return { berkas: [path.join(d, 'shot', s.id + '.js'), ...pecahan(d, s)],
+    irisan: { dunia: [s.tempat, ...(s.adegan?.tempatLain ?? [])], tokoh: s.tokoh ?? [], adegan: s.adegan?.id ?? null },
+    teks: { dunia, tokoh, adegan }, fallback }; }
+export function sidikShot(id, s, lain) { const d = folder(id); if (!dasar.has(id)) { const h = crypto.createHash('sha1'); isi(h, 'mesin'); isi(h, 'mesin/suara/jejak.mjs'); for (const e of fs.readdirSync(d).sort()) if (!['shot', 'adegan', 'suara', 'bunyi', 'cerita.json', 'bunyi-kata.json', 'matriks.json', 'bukti.json', 'penilai.json', 'keadaan.json', 'bukti', 'naskah.txt', 'tokoh', 'dunia', 'dunia.js', 'tokoh.js'].includes(e)) isi(h, path.join(d, e)); dasar.set(id, h); } const h = dasar.get(id).copy(), dep = dependensiShot(id, s);
+  for (const f of dep.berkas) { h.update(path.basename(f)); isi(h, f); }
+  for (const [nama, teks] of Object.entries(dep.teks)) if (teks !== null) h.update(nama).update(teks);
+  const a = s.adegan, lamaShot = s.lama ?? (s.frame ? s.frame / 24 : 0);
+  const adeganRingkas = a && { id: a.id, waktu: a.waktu, laju: a.laju, sambung: a.sambung, lama: a.lama, tempatLain: a.tempatLain,
+    ucapan: (a.ucapan ?? []).filter((u) => u.di + u.detik > a.waktu - 0.5 && u.di < a.waktu + lamaShot * (a.laju ?? 1) + 0.5) };
+  return h.update(JSON.stringify([s.tempat, s.tokoh, s.frame, s.ucapan, adeganRingkas, s.serta, lain])).digest('hex').slice(0, 12); }
 // Ukuran dan mutu gambar; ikut sidik gambar, jadi film.mjs dan gabung.mjs harus memakai yang sama
 export const UKURAN = (nama, sampel) => ({ draf: { w: 360, h: 640, s: 4 }, final: { w: 720, h: 1280, s: sampel } })[nama];
 // Sidik seluruh video: gambar, suara, dan isian cerita. Rekaman suara/*.wav tidak ikut ke GitHub, jadi yang dihitung keterangannya (suara/*.json, yang memuat sidik rekamannya). Hasilnya sama di salinan bersih

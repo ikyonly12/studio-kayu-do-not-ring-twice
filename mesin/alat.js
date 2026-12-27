@@ -38,7 +38,7 @@ export function perkakasGerak(ukuranTokoh) { const u = (id) => { const x = ukura
     putar: (id, { di, hadap, y = 0, mulai, lama }) => { const [x, z] = v2(di, 'di'); if (!Array.isArray(hadap) || hadap.length !== 2) throw new Error('putar: hadap harus [dari, ke] dalam radian'); return aksi.putar(u(id), { x, z, y, dari: hadap[0], ke: hadap[1], mulai, lama, nama: `putar ${id}` }); },
     // Pindah dekat tanpa berbalik: ke samping, mundur, serong; y: [dari, ke] untuk satu undakan
     langkah: (id, { dari, ke, hadap = 0, y, mulai, lama }) => aksi.langkahDekat(u(id), { dari: v2(dari, 'dari'), ke: v2(ke, 'ke'), hadap, ...(y && { y }), mulai, lama, nama: `langkah ${id}` }),
-    lari: (id, { dari, ke, lewat = [], lama, awal, akhir }) => { const { L, J } = lintasan([v2(dari, 'dari'), ...lewat.map((p) => v2(p, 'lewat')), v2(ke, 'ke')]); return aksi.lari(u(id), { J, L, lama, awal, akhir, nama: `lari ${id}` }); },
+    lari: (id, { dari, ke, lewat = [], lama, awal, akhir, y = 0 }) => { const { L, J } = lintasan([v2(dari, 'dari'), ...lewat.map((p) => v2(p, 'lewat')), v2(ke, 'ke')]); return aksi.lari(u(id), { J, L, lama, awal, akhir, y, nama: `lari ${id}` }); },
     lompat: (id, { dari, ke, ...o }) => aksi.lompat(u(id), { dari: v2(dari, 'dari'), ke: v2(ke, 'ke'), ...o, nama: `lompat ${id}` }),
     jatuh: (id, { di, hadap = 0, kena, ...o }) => { const [x, z] = v2(di, 'di'); saat(kena, 'jatuh'); return aksi.jatuh(u(id), { x, z, yaw: hadap, kena, ...o }); },
     pukul: (id, { di, hadap = 0, kena, ...o }) => { const [x, z] = v2(di, 'di'); saat(kena, 'pukul'); return aksi.hantam(u(id), { x, z, yaw: hadap, kena, ...o, nama: `pukul ${id}` }); },

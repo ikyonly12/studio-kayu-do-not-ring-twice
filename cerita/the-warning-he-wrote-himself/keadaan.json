@@ -1,0 +1,14 @@
+{
+ "tahap": {
+  "Naskah, rencana, dan kode": "selesai",
+  "Rekaman suara": "selesai",
+  "Pemeriksaan penuh": "selesai",
+  "Pratinjau dari versi ini": "belum dibuat dari versi ini",
+  "Matriks naskah dan gambar": "matriks naskah dan gambar belum lulus",
+  "Penilai kedua": "gambarnya berubah sesudah dinilai; nilai lagi",
+  "Persetujuan pengguna": "matriks naskah dan gambar belum lulus",
+  "Render final": "belum",
+  "Serah": "selesai"
+ },
+ "berikutnya": "node alat/pratinjau.mjs --cerita the-warning-he-wrote-himself"
+}

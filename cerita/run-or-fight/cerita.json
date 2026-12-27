@@ -1,0 +1,894 @@
+{
+ "judul": "Run or Fight",
+ "bahasa": "en",
+ "seed": 271226,
+ "panjang": [
+  60,
+  70
+ ],
+ "tokoh": [
+  {
+   "id": "milo",
+   "bukti": "She needs it tonight.",
+   "gender": "laki-laki",
+   "umur": "34 tahun",
+   "wujud": "kurir kayu kurus tinggi, jaket teal, topi oranye, tas selempang, hidung panjang"
+  },
+  {
+   "id": "bram",
+   "bukti": "Give me the box!",
+   "gender": "laki-laki",
+   "umur": "41 tahun",
+   "wujud": "perampok besar lebar, mantel cokelat gelap, syal merah, rahang kotak, bahu sangat lebar"
+  },
+  {
+   "id": "lina",
+   "bukti": "Dad? Is that my medicine?",
+   "gender": "perempuan",
+   "umur": "8 tahun",
+   "wujud": "anak perempuan kecil, piyama kuning, rambut kepang dua, mata besar"
+  }
+ ],
+ "tempat": [
+  {
+   "id": "pasar-malam",
+   "bukti": "Stop running!",
+   "wujud": "lorong pasar malam panjang: kios kayu dua sisi, lampion oranye, peti, tangga platform, papan di atas tong, gerobak, jendela rumah hangat di ujung; cahaya lampion dan jendela"
+  }
+ ],
+ "suara": {
+  "milo": {
+   "gender": "laki-laki"
+  },
+  "bram": {
+   "gender": "laki-laki"
+  },
+  "lina": {
+   "gender": "perempuan"
+  }
+ },
+ "ucapan": [
+  {
+   "id": "l01",
+   "siapa": "narator",
+   "teks": "That box held his daughter's medicine."
+  },
+  {
+   "id": "l02",
+   "siapa": "bram",
+   "teks": "Give me the box!"
+  },
+  {
+   "id": "l03",
+   "siapa": "milo",
+   "teks": "No. She needs it tonight."
+  },
+  {
+   "id": "l04",
+   "siapa": "bram",
+   "teks": "You can't outrun me!"
+  },
+  {
+   "id": "l05",
+   "siapa": "milo",
+   "teks": "Then watch me."
+  },
+  {
+   "id": "l06",
+   "siapa": "narator",
+   "teks": "Every step cost him something."
+  },
+  {
+   "id": "l07",
+   "siapa": "bram",
+   "teks": "Stop running!"
+  },
+  {
+   "id": "l08",
+   "siapa": "milo",
+   "teks": "Not that. Please, not that."
+  },
+  {
+   "id": "l09",
+   "siapa": "bram",
+   "teks": "Last chance. Run."
+  },
+  {
+   "id": "l10",
+   "siapa": "milo",
+   "teks": "I'm done running."
+  },
+  {
+   "id": "l11",
+   "siapa": "bram",
+   "teks": "Let go of me!"
+  },
+  {
+   "id": "l12",
+   "siapa": "milo",
+   "teks": "Stay down."
+  },
+  {
+   "id": "l13",
+   "siapa": "lina",
+   "teks": "Dad? Is that my medicine?"
+  },
+  {
+   "id": "l14",
+   "siapa": "milo",
+   "teks": "Right here, love. Right here."
+  },
+  {
+   "id": "l15",
+   "siapa": "narator",
+   "teks": "He won when he stopped running."
+  }
+ ],
+ "genre": {
+  "utama": "aksi",
+  "pendamping": "haru",
+  "alasan": "Give me the box! Stop running! I'm done running."
+ },
+ "arahan": {
+  "struktur": "s01 kotak obat direbut, s05 peti s08 tangga s09 papan tiap rintangan mengambil topi tali dan pergelangan, s14 kotak diinjak mematahkan pola lari, s17 Milo berbalik melawan, s26 kotak sampai ke Lina",
+  "narator": "narator hanya taruhan s01 biaya s11 dan arti menang s26; sisanya perintah pendek Bram dan jawaban Milo",
+  "blocking": "satu arah lari +Z menuju jendela rumah, Bram selalu di belakang -Z sampai s16; arah patah sengaja s17 saat Milo berbalik menghadap -Z, lalu +Z lagi s23",
+  "akting": "ancang lompat s05, pincang sesudah s10, napas dan tatapan kotak-tutup peti s16, perisai s18 jerat s19 gerobak s20; lelah menumpuk di bahu dan langkah",
+  "kamera": "ZIP aksi: s04 lebar orientasi tinggi, s05 rendah lompat, s09 samping papan, s10 dekat kaki, s11 lebar depan mendekat, s13-s14 diam rendah/sempit kontak, s16 diam napas, s17 lebar arena, s18 diam pukulan, s20 lebar gerobak, s25 dekat tangan, s26 lebar akhir; sudut potongan berubah jelas, satu sisi barat garis kejar",
+  "lensa": "lebar 54-60 orientasi/kecepatan s04 s08 s20, sedang 42-52 kejar/arena s09 s17, sempit 34-40 injakan s14, kaki s10, dan serah-terima s25",
+  "cahaya": "lampion oranye pasar dari atas samping, teal malam di lorong, jendela rumah kuning hangat sebagai tujuan; siluet Bram gelap melawan lampion s01 s14 s26",
+  "tempo": "shot 1,6-2,4 detik saat kejar, potong di tengah lompat dan pukulan, s16 napas 3,2 detik sebelum puncak, diam akhir s26",
+  "bunyi": "benturan berlapis peti s06 papan s09 injakan s14 tutup peti s18 gerobak s20; lapisan pasar mengalah saat kena, hening napas s16",
+  "teks": "teks menjauh dari kotak dan kaki saat kontak; kata medicine running dan done ditekan s01 s14 s25",
+  "bahan": "kayu peti retak, tali sobek, papan melenting, lampion kertas, gerobak besi-kayu; kerusakan menetap sampai akhir s06 s14 s18 s20",
+  "payoff": "kotak retak tetap sampai ke Lina s25 dan Bram terjerat terlihat jauh s26; menang karena berhenti lari bukan karena lebih cepat",
+  "janji": [
+   {
+    "apa": "tiga rintangan memaksa cara baru: peti dilompat s05, tangga-papan s08-s09, perisai-jerat-gerobak s17-s20",
+    "shot": [
+     "s05",
+     "s09",
+     "s18"
+    ]
+   },
+   {
+    "apa": "satu tarikan napas sebelum puncak saat Bram menyuruh lari s16",
+    "shot": [
+     "s16"
+    ]
+   }
+  ],
+  "tahu": [
+   {
+    "shot": "s01",
+    "penonton": "kotak berisi obat anak Milo",
+    "tokoh": "Bram hanya melihat kotak yang bisa dirampas"
+   },
+   {
+    "shot": "s16",
+    "penonton": "Milo akan berhenti lari dan melawan",
+    "tokoh": "Bram mengira Milo akan lari lagi"
+   }
+  ],
+  "palet": {
+   "dominan": "#1d4a4a",
+   "kedua": "#8a5a26",
+   "aksen": "#ffb45e"
+  }
+ },
+ "hening": [
+  {
+   "shot": "s16",
+   "di": 1.7,
+   "lama": 1.0
+  }
+ ],
+ "adegan": [
+  {
+   "id": "kejar-pasar",
+   "tempat": "pasar-malam",
+   "tokoh": [
+    "milo",
+    "bram",
+    "lina"
+   ],
+   "denah": "Lorong pasar sepanjang z -12 sampai 9, kios di x +-2,3, jalur lari x sekitar 0 menuju +Z ke jendela rumah x 1,95 z 8,6. Peti z -7,8, tangga z -5,6 naik platform y0,48, papan y0,37 z -2,85..0,55, arena lawan z 4,2..5,9 dengan tutup peti barat, tiang tali x-1,55 z5,15, gerobak timur x1,25 z5,9. Kamera tinggal di sisi barat lorong, tidak menyeberangi garis kejar; variasi skala/tinggi/sudut per tabel shot."
+  }
+ ],
+ "shot": [
+  {
+   "id": "s01",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "hook",
+    "petunjuk"
+   ],
+   "kutipan": [
+    "That box held his daughter's medicine."
+   ],
+   "sebab": "Kotak obat putih-merah didekap Milo, tangan Bram meraih talinya dari belakang",
+   "lama": 3.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "ucapan": [
+    {
+     "id": "l01",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "grab_strap",
+     "di": 0.9,
+     "lama": 0.7,
+     "db": -14
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s02",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Give me the box!"
+   ],
+   "sebab": "Bram menuntut kotak, Milo menariknya dan berbalik lari ke arah pasar",
+   "lama": 2.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l02",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s03",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha"
+   ],
+   "kutipan": [
+    "No.",
+    "She needs it tonight."
+   ],
+   "sebab": "Milo menolak sambil mulai lari, taruhan malam ini jelas",
+   "lama": 2.6,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l03",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s04",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "orientasi",
+    "usaha"
+   ],
+   "kutipan": [
+    "She needs it tonight."
+   ],
+   "sebab": "Lebar lorong pasar: Milo di depan, Bram mengejar, peti menghalangi jalur",
+   "lama": 2.2,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "market_chase",
+     "di": 0,
+     "lama": 2.2,
+     "db": -24
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s05",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "puncak"
+   ],
+   "kutipan": [
+    "You can't outrun me!"
+   ],
+   "sebab": "Milo melompat peti dan mendarat berat tanpa melepas kotak",
+   "lama": 1.6,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "crate_land",
+     "di": 0.95,
+     "lama": 0.8,
+     "db": -12
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s06",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "reaksi",
+    "usaha"
+   ],
+   "kutipan": [
+    "You can't outrun me!"
+   ],
+   "sebab": "Bram menyusul lewat celah timur peti, bahunya menyenggol peti sampai roboh ke lorong di belakangnya; ia terhuyung lalu berbalik ke tangga.",
+   "lama": 1.8,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "crate_crash",
+     "di": 0.55,
+     "lama": 1.2,
+     "db": -10
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s07",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha"
+   ],
+   "kutipan": [
+    "You can't outrun me!"
+   ],
+   "sebab": "Bram berteriak di kaki tangga, Milo memilih naik",
+   "lama": 2.8,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l04",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s08",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Then watch me."
+   ],
+   "sebab": "Milo menjawab sambil memanjat tangga dua anak sekaligus",
+   "lama": 1.8,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l05",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s09",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "puncak"
+   ],
+   "kutipan": [
+    "Then watch me."
+   ],
+   "sebab": "Milo berlari di papan sempit di atas tong dan genangan, papan melenting",
+   "lama": 2.2,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "plank_creak",
+     "di": 0,
+     "lama": 2.2,
+     "db": -16
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s10",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "reaksi",
+    "usaha"
+   ],
+   "kutipan": [
+    "Every step cost him something."
+   ],
+   "sebab": "Mendarat miring, pergelangan Milo tertekuk dan langkahnya pincang",
+   "lama": 1.6,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "ankle_twist",
+     "di": 0.75,
+     "lama": 0.9,
+     "db": -12
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s11",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "petunjuk",
+    "usaha"
+   ],
+   "kutipan": [
+    "Every step cost him something."
+   ],
+   "sebab": "Tali kotak sobek, topi jatuh, Milo pincang melewati lampion",
+   "lama": 3.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l06",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "strap_tear",
+     "di": 1.1,
+     "lama": 0.8,
+     "db": -13
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s12",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "puncak"
+   ],
+   "kutipan": [
+    "Stop running!"
+   ],
+   "sebab": "Bram menyusul dan meraih tali kotak yang sobek",
+   "lama": 2.4,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l07",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s13",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "balik",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Stop running!"
+   ],
+   "sebab": "Kotak terlepas, jatuh dan berguling menjauh dari Milo",
+   "lama": 2.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "box_fall",
+     "di": 0.65,
+     "lama": 1.1,
+     "db": -11
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s14",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "puncak",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Not that."
+   ],
+   "sebab": "Kaki Bram menginjak tepi kotak sampai tutupnya retak",
+   "lama": 1.6,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "box_stomp",
+     "di": 0.7,
+     "lama": 0.9,
+     "db": -9
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s15",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "reaksi",
+    "tunggu"
+   ],
+   "kutipan": [
+    "Not that.",
+    "Please, not that."
+   ],
+   "sebab": "Milo berlutut meraih kotak di bawah kaki Bram",
+   "lama": 3.4,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l08",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s16",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "napas",
+    "tunggu"
+   ],
+   "kutipan": [
+    "Last chance.",
+    "Run."
+   ],
+   "sebab": "Satu napas: Bram memberi jalan lari, Milo menatap kotak lalu tutup peti",
+   "lama": 3.2,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l09",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "breath",
+     "di": 1.8,
+     "lama": 1.3,
+     "db": -18,
+     "tembus": true
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s17",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "balik",
+    "usaha"
+   ],
+   "kutipan": [
+    "I'm done running."
+   ],
+   "sebab": "Milo berdiri, mengambil tutup peti sebagai perisai dan menghadap Bram",
+   "lama": 2.8,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l10",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "lid_grab",
+     "di": 1.7,
+     "lama": 0.8,
+     "db": -14
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s18",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "puncak",
+    "usaha"
+   ],
+   "kutipan": [
+    "I'm done running."
+   ],
+   "sebab": "Pukulan Bram menghantam tutup peti, serpihan terbang, Milo terdorong tapi tegak",
+   "lama": 1.8,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "lid_hit",
+     "di": 0.85,
+     "lama": 1.0,
+     "db": -9
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s19",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "balik"
+   ],
+   "kutipan": [
+    "I'm done running."
+   ],
+   "sebab": "Milo menghindar dan menarik tali lampion menjadi jerat pergelangan Bram",
+   "lama": 1.8,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "rope_snare",
+     "di": 0.9,
+     "lama": 0.9,
+     "db": -12
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s20",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "puncak",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Let go of me!"
+   ],
+   "sebab": "Tali jerat menarik pergelangan Bram; ia terhuyung mundur dan duduk terjerat di sisi barat gerobak.",
+   "lama": 2.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "cart_crash",
+     "di": 0.8,
+     "lama": 1.2,
+     "db": -10
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s21",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "reaksi",
+    "usaha"
+   ],
+   "kutipan": [
+    "Let go of me!"
+   ],
+   "sebab": "Bram duduk terjerat tali di gerobak; Milo mendorong gerobak mengunci Bram, lalu kembali mengambil kotak retak.",
+   "lama": 2.2,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l11",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s22",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "payoff",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Stay down."
+   ],
+   "sebab": "Milo mengambil kotak retak dan mendekapnya lagi",
+   "lama": 2.4,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l12",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "box_pickup",
+     "di": 1.2,
+     "lama": 0.8,
+     "db": -15
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s23",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "usaha",
+    "payoff"
+   ],
+   "kutipan": [
+    "Stay down."
+   ],
+   "sebab": "Milo pincang berlari ke cahaya jendela rumah, Bram tertinggal terjerat",
+   "lama": 2.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "bunyi": [
+    {
+     "nama": "limp_run",
+     "di": 0,
+     "lama": 2.0,
+     "db": -22
+    }
+   ],
+   "mukaTertutup": "Lina belum muncul; ia menunggu di jendela rumah di ujung lorong sampai s24."
+  },
+  {
+   "id": "s24",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "payoff",
+    "reaksi"
+   ],
+   "kutipan": [
+    "Dad?",
+    "Is that my medicine?"
+   ],
+   "sebab": "Lina muncul di jendela hangat melihat kotak di tangan ayahnya",
+   "lama": 3.2,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l13",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Bram terjerat di gerobak jauh di belakang lorong; wajahnya tidak ditampilkan dekat di shot ini."
+  },
+  {
+   "id": "s25",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "payoff"
+   ],
+   "kutipan": [
+    "Right here, love.",
+    "Right here."
+   ],
+   "sebab": "Milo menyerahkan kotak retak ke tangan Lina di jendela",
+   "lama": 3.0,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l14",
+     "di": 0.25,
+     "jeda": 0.25
+    }
+   ],
+   "mukaTertutup": "Bram terjerat di gerobak jauh di belakang lorong; wajahnya tidak ditampilkan dekat di shot ini."
+  },
+  {
+   "id": "s26",
+   "adegan": "kejar-pasar",
+   "peran": [
+    "payoff",
+    "penutup"
+   ],
+   "kutipan": [
+    "He won when he stopped running."
+   ],
+   "sebab": "Lebar akhir: ayah-anak di jendela, Bram terjerat jauh di belakang, diam sesudahnya",
+   "lama": 4.2,
+   "kamera": "baseline ZIP aksi: tabel jarak/tinggi/arah/lensa bervariasi per shot, kamera sisi barat garis kejar, lebar orientasi, sempit benturan, diam saat kena dan napas",
+   "sambung": "Gerak dan arah lari +Z diteruskan, mata penonton dibawa ke rintangan atau kontak berikutnya",
+   "ucapan": [
+    {
+     "id": "l15",
+     "di": 0.3,
+     "jeda": 0.25
+    }
+   ],
+   "bunyi": [
+    {
+     "nama": "night_calm",
+     "di": 2.8,
+     "lama": 1.4,
+     "db": -28
+    }
+   ],
+   "mukaTertutup": "Bram terlihat jauh terjerat di latar, bukan wajah dekat."
+  }
+ ],
+ "latar": [
+  {
+   "nama": "night_market",
+   "dari": "s01",
+   "sampai": "s26",
+   "db": -30
+  }
+ ],
+ "bangun": [
+  "lari di ketinggian lantai platform dan papan (mesin lari y)",
+  "kotak obat yang jatuh diinjak retak lalu dibawa lagi",
+  "tutup peti perisai yang kena pukul",
+  "tali lampion jerat pergelangan",
+  "gerobak yang meluncur dan mengunci Bram"
+ ],
+ "pracek": {
+  "ruang": {
+   "min": [
+    -1.7,
+    -13.0
+   ],
+   "max": [
+    2.6,
+    9.6
+   ]
+  },
+  "benda": []
+ },
+ "abaikan": [
+  {
+   "shot": "s14",
+   "jenis": "benda-muncul",
+   "alasan": "Retak pada tutup kotak memang baru muncul karena injakan Bram di shot ini; itu akibat benturan yang terlihat, bukan benda yang berubah sendiri"
+  }
+ ]
+}

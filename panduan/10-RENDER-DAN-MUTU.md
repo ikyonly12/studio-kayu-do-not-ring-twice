@@ -1,5 +1,20 @@
 # Render, mutu, dan masalah
 
+## OVERRIDE LOKAL — MENGALAHKAN TEKS LAIN DI PAKET INI
+
+Aturan lokal pengguna di bawah ini **mengalahkan** setiap teks lain di paket ini bila bertentangan (termasuk gerbang STOP, pilihan mesin suara, dan contoh perintah render):
+
+1. **Suara hanya TTS bawaan Muse.** Phonon dan ElevenLabs **dilarang** untuk gaya ini, walau panduan/prompt lama menawarkannya. Satu suara bawaan per tokoh, cocok gender/umur/watak; anak tidak memakai suara dewasa.
+2. **Persetujuan cerita = swarm sampai jadi.** Begitu cerita/naskah disetujui pengguna, produksi jalan terus sampai video selesai **tanpa STOP still sheet dan tanpa STOP animatic**. Still dan animatic tetap dibuat dan dinilai sendiri secara internal; yang dihapus hanya berhenti menunggu persetujuan di tengah. Pertanyaan sampingan tidak menghentikan produksi. Mengunggah ke mana pun tetap perlu perintah eksplisit terpisah.
+3. **Tidak ada worker idle.** Worker yang selesai langsung dialihkan koordinator ke tugas independen berikutnya; tidak ada satu worker bekerja sendirian sementara yang lain menunggu. Satu berkas tetap tidak ditulis dua worker.
+4. **Still P0 awal, sebelum rincian.** Begitu semua shot berdiri kasar, jalankan `node alat/lihat.mjs --cerita <id> --p0` (dan/atau `node alat/pratinjau.mjs --cerita <id> --p0`): shot berisiko pintu, catatan/teks, monitor, kontak/tembus, hook, dan payoff diperiksa dari `lembar-p0.png` + checklist `p0.md` (orientasi pintu, teks terbalik, ukuran monitor, tembus). Alat tidak menilai gambar; mata yang menjawab checklist. P0 terbuka = perbaiki blocking/kamera/bendanya sekarang, jangan lanjut ke rincian.
+5. **Checker penuh maks 2 kali** per episode (`alat/periksa.mjs` tanpa `--naskah-saja`/`--susunan`): sekali untuk menemukan, sekali untuk membuktikan sesudah perbaikan terkumpul. Di antaranya pakai `--naskah-saja`, `--susunan`, `--shot`, dan still P0. Mengulang checker penuh tanpa perubahan berarti bocor waktu.
+6. **Render final di GitHub Actions, 40 shard**: `node alat/github.mjs --cerita <id> --izin "<kata pengguna>" --mesin 40 --menit 4`. Antrean **lintas-produksi**: produksi yang siap duluan render duluan, yang lain menunggu sambil mengerjakan tugas swarm lain; jangan menabrakkan dua render dan jangan memakai default shard lebih kecil.
+7. **Bypass final dikunci prosedural.** `--shot` dan `--cicil` pada `alat/film.mjs --mutu final` **dilarang** dipakai membuat frame final sebelum matriks, penilai, dan gerbang internal lain lulus untuk versi gambar yang sama. `--shot` final hanya untuk mengukur waktu satu shot sesudah gerbang lulus; `--cicil` tidak dipakai untuk mendahului gerbang atau persetujuan apa pun.
+8. **Stop 90 menit.** Bila produksi melewati 90 menit dari persetujuan cerita, potong semua pekerjaan non-P0 (rincian, putaran nilai ulang, laporan tambahan) dan selesaikan jalur kritis: P0 bersih, suara terkunci, checker penuh kedua, render 40 shard, QC akhir. Sebutkan sebab keterlambatan dari log waktu, bukan karangan.
+9. **Jalan cepat alternatif** bila swarm penuh tidak tersedia: satu koordinator menjalankan urutan yang sama tanpa worker paralel — still P0 awal, `pratinjau --p0`, checker penuh maks 2 kali, GitHub 40 shard antre lintas-produksi, stop 90 menit memotong non-P0. Tetap tanpa STOP still/animatic sesudah persetujuan cerita, dan tetap hanya TTS bawaan Muse.
+
+
 ## Hasil
 
 | | Ukuran | Gambar per detik | Video | Suara |
@@ -19,7 +34,7 @@
     node alat/pratinjau.mjs --cerita <id>                       # animatic
     node alat/film.mjs --cerita <id> --mutu draf --menit 4
     node alat/setuju.mjs --cerita <id> --kutipan "<kata pengguna>"
-    node alat/film.mjs --cerita <id> --mutu final --cicil --menit 4   # selagi menunggu persetujuan; tidak merakit video
+    # --cicil/--shot final DIKUNCI prosedural sebelum matriks+penilai+gerbang internal lulus (OVERRIDE LOKAL butir 7)
     node alat/film.mjs --cerita <id> --mutu final --shot s03    # mengukur waktu
     node alat/film.mjs --cerita <id> --mutu final --menit 4
     node alat/serah.mjs --cerita <id>
@@ -46,7 +61,7 @@ Pilihan, untuk video panjang atau mesin lambat. Minta izin sebelum mengunggah na
 
 ```
 node alat/github.mjs --cerita <id> --periksa
-node alat/github.mjs --cerita <id> --izin "<kata pengguna>" --mesin 20 --menit 4
+node alat/github.mjs --cerita <id> --izin "<kata pengguna>" --mesin 40 --menit 4
 ```
 
 `--periksa` tidak mengirim apa pun. Ia memastikan gerbang terbuka, syarat serah terpenuhi, semua perubahan sudah di-commit dan terkirim, dan salinan bersih dari commit itu (tanpa `out/`, tanpa WAV) lolos gerbang yang sama seperti di GitHub. Perintah kedua mengirim **satu** run, menunggu, mengunduh, menggabungkan, merakit dengan suara di sini, lalu menjalankan `serah`. Nomor run disimpan di `out/<id>/github.json`, jadi mengulang perintah tidak mengirim dua kali. Alat ini tidak membuat commit dan tidak melakukan push.
@@ -129,3 +144,7 @@ Tiga tingkat, dan artinya tetap:
 | Render terputus | Ulangi perintah yang sama; yang sudah jadi tidak diulang |
 | Ruang penuh | `node alat/bersih.mjs --cerita <id>` memperlihatkan, `--hapus` menghapus. Gambar final tidak disentuh |
 | Muse tidak bisa membuka gambar | Berhenti dan katakan. Tanpa mata, mutunya tidak bisa dijaga |
+
+## OVERRIDE SUTRADARA — ZIP ADALAH LANTAI, BUKAN LANGIT-LANGIT
+
+Mutu bukan hanya checker lulus. Loop sutradara aktif menilai still/animatic/draft dari rasa genre, hook, orientasi ruang, ritme, dan payoff; alternatif blocking/kamera/cahaya/hening/reaksi yang lebih bagus diterapkan dengan alasan visual tercatat. Penilai kedua menilai rasa. Shot alternatif hook/payoff/transisi loop dipertimbangkan sebelum freeze. Shot kaku/bingung/datar diperbaiki walau checker lulus, selama P0 dan waktu memungkinkan. Penyimpangan dari ZIP didokumentasikan beserta hasil ukurnya.

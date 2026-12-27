@@ -1,5 +1,20 @@
 # Prompt untuk Muse
 
+## OVERRIDE LOKAL — MENGALAHKAN TEKS LAIN DI PAKET INI
+
+Aturan lokal pengguna di bawah ini **mengalahkan** setiap teks lain di paket ini bila bertentangan (termasuk gerbang STOP, pilihan mesin suara, dan contoh perintah render):
+
+1. **Suara hanya TTS bawaan Muse.** Phonon dan ElevenLabs **dilarang** untuk gaya ini, walau panduan/prompt lama menawarkannya. Satu suara bawaan per tokoh, cocok gender/umur/watak; anak tidak memakai suara dewasa.
+2. **Persetujuan cerita = swarm sampai jadi.** Begitu cerita/naskah disetujui pengguna, produksi jalan terus sampai video selesai **tanpa STOP still sheet dan tanpa STOP animatic**. Still dan animatic tetap dibuat dan dinilai sendiri secara internal; yang dihapus hanya berhenti menunggu persetujuan di tengah. Pertanyaan sampingan tidak menghentikan produksi. Mengunggah ke mana pun tetap perlu perintah eksplisit terpisah.
+3. **Tidak ada worker idle.** Worker yang selesai langsung dialihkan koordinator ke tugas independen berikutnya; tidak ada satu worker bekerja sendirian sementara yang lain menunggu. Satu berkas tetap tidak ditulis dua worker.
+4. **Still P0 awal, sebelum rincian.** Begitu semua shot berdiri kasar, jalankan `node alat/lihat.mjs --cerita <id> --p0` (dan/atau `node alat/pratinjau.mjs --cerita <id> --p0`): shot berisiko pintu, catatan/teks, monitor, kontak/tembus, hook, dan payoff diperiksa dari `lembar-p0.png` + checklist `p0.md` (orientasi pintu, teks terbalik, ukuran monitor, tembus). Alat tidak menilai gambar; mata yang menjawab checklist. P0 terbuka = perbaiki blocking/kamera/bendanya sekarang, jangan lanjut ke rincian.
+5. **Checker penuh maks 2 kali** per episode (`alat/periksa.mjs` tanpa `--naskah-saja`/`--susunan`): sekali untuk menemukan, sekali untuk membuktikan sesudah perbaikan terkumpul. Di antaranya pakai `--naskah-saja`, `--susunan`, `--shot`, dan still P0. Mengulang checker penuh tanpa perubahan berarti bocor waktu.
+6. **Render final di GitHub Actions, 40 shard**: `node alat/github.mjs --cerita <id> --izin "<kata pengguna>" --mesin 40 --menit 4`. Antrean **lintas-produksi**: produksi yang siap duluan render duluan, yang lain menunggu sambil mengerjakan tugas swarm lain; jangan menabrakkan dua render dan jangan memakai default shard lebih kecil.
+7. **Bypass final dikunci prosedural.** `--shot` dan `--cicil` pada `alat/film.mjs --mutu final` **dilarang** dipakai membuat frame final sebelum matriks, penilai, dan gerbang internal lain lulus untuk versi gambar yang sama. `--shot` final hanya untuk mengukur waktu satu shot sesudah gerbang lulus; `--cicil` tidak dipakai untuk mendahului gerbang atau persetujuan apa pun.
+8. **Stop 90 menit.** Bila produksi melewati 90 menit dari persetujuan cerita, potong semua pekerjaan non-P0 (rincian, putaran nilai ulang, laporan tambahan) dan selesaikan jalur kritis: P0 bersih, suara terkunci, checker penuh kedua, render 40 shard, QC akhir. Sebutkan sebab keterlambatan dari log waktu, bukan karangan.
+9. **Jalan cepat alternatif** bila swarm penuh tidak tersedia: satu koordinator menjalankan urutan yang sama tanpa worker paralel — still P0 awal, `pratinjau --p0`, checker penuh maks 2 kali, GitHub 40 shard antre lintas-produksi, stop 90 menit memotong non-P0. Tetap tanpa STOP still/animatic sesudah persetujuan cerita, dan tetap hanya TTS bawaan Muse.
+
+
 Lampirkan ZIP `studio-kayu`, lalu kirim satu per satu. Tunggu jawabannya sebelum mengirim yang berikutnya. Yang di dalam kurung siku kamu isi sendiri.
 
 | Urutan | Kapan |
@@ -95,7 +110,7 @@ CATATAN SUTRADARA:
 ```
 Naskah dan rencana shotnya setuju. Kerjakan gerbang 3 di SKILL.md menurut panduan/4-MEMBANGUN-ADEGAN.md.
 
-Kunci suaranya dulu, karena panjang shot mengikutinya. Kalau aku melampirkan rekaman, pakai itu. Kalau tidak dan naskahnya bahasa Inggris, pakai suara gratis mesin.suara.phonon atau suara bawaanmu. SATU mesin suara untuk seluruh episode, satu suara untuk tiap tokoh; gender, umur, dan wataknya cocok. Pasang dengan --asal. Bahasa lain: tanya aku dulu.
+Kunci suaranya dulu, karena panjang shot mengikutinya. Kalau aku melampirkan rekaman, pakai itu. Kalau tidak, pakai HANYA TTS bawaan Muse (Phonon dan ElevenLabs dilarang). SATU mesin suara untuk seluruh episode, satu suara untuk tiap tokoh; gender, umur, dan wataknya cocok. Pasang dengan --asal. Bahasa lain: tanya aku dulu.
 
 Bangun tokoh, tempat, benda, blocking, akting, kamera, dan cahaya BARU khusus cerita ini. Tidak ada yang diambil dari acuan/, contoh kode, atau episode lain. Kemampuan yang belum ada kamu bangun menurut panduan/8-MEMPERLUAS-MESIN.md.
 
@@ -135,7 +150,7 @@ Rencananya setuju. Pakai JALUR CEPAT di SKILL.md: kerjakan gerbang 3 dan 4 tanpa
 
 Kualitas tetap nomor satu; yang dipangkas hanya kerja ulang. Sasarannya 40 sampai 60 menit dari sekarang sampai master, di luar waktu menungguku. Kalau belum bagus, teruskan sampai bagus dan katakan sebabnya.
 
-1. Suara: satu mesin untuk seluruh episode, satu suara tiap tokoh, pasang dengan --asal. Pakai rekamanku kalau ada; kalau tidak dan naskahnya bahasa Inggris, mesin.suara.phonon atau suara bawaanmu. Selagi suaranya dibuat, tulis tokoh.js, dunia.js, dan bunyi.py.
+1. Suara: satu mesin untuk seluruh episode, satu suara tiap tokoh, pasang dengan --asal. Pakai rekamanku kalau ada; kalau tidak, HANYA TTS bawaan Muse (Phonon dan ElevenLabs dilarang). Selagi suaranya dibuat, tulis tokoh.js, dunia.js, dan bunyi.py.
 2. Tulis SELURUH film dalam bentuk kasar, semuanya baru dari naskah ini, menurut panduan/4-MEMBANGUN-ADEGAN.md. Tidak ada yang diambil dari acuan/, contoh kode, atau episode lain.
 3. Perbaiki berputar: alat/periksa.mjs --naskah-saja, lalu --susunan, lalu penuh. BUKA lembar.png tiap putaran, lalu hook.png dan sambungan.png. Tiap PERHATIAN diperbaiki, atau dijawab dengan alasan dari gambarnya.
 4. Nilai sendiri menurut panduan/3-SUTRADARA.md: perbaiki tiga shot terlemah sebelum lanjut.
@@ -188,3 +203,7 @@ Episode [id] selesai. Sebelum episode berikutnya, tulis singkat: apa yang berhas
 | Mengaku selesai tapi belum melihat | `Sebutkan berkas gambar terakhir yang kamu buka dan tiga hal yang terlihat di dalamnya. Kalau belum, buka sekarang.` |
 | Rendernya terputus | `Jalankan perintah film.mjs yang sama lagi dengan --menit 4. Gambar yang sudah jadi tidak diulang.` |
 | Dia melemahkan pemeriksa | `Kembalikan folder alat dari ZIP asli. Yang diperbaiki adegannya, bukan pemeriksanya.` |
+
+## OVERRIDE SUTRADARA — ZIP ADALAH LANTAI, BUKAN LANGIT-LANGIT
+
+Paket ini lantai minimum, bukan langit-langit. Jalankan loop sutradara aktif pada still/animatic/draft: nilai rasa genre, hook, orientasi ruang, ritme, payoff. Alternatif blocking/kamera/cahaya/hening/reaksi yang lebih bagus diterapkan dan alasan visualnya dicatat. Penilai kedua menilai rasa, bukan checklist. Shot alternatif hook/payoff/transisi loop dipertimbangkan sebelum freeze. Checker lulus bukan alasan mempertahankan shot kaku/bingung/datar. Penyimpangan directing dari ZIP didokumentasikan dengan hasil ukur. Monitor kecil, catatan terbalik, wajah menunduk di hook, dan orientasi pintu bingung adalah kegagalan loop sutradara, bukan lolos checker.

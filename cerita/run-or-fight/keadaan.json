@@ -1,0 +1,14 @@
+{
+ "tahap": {
+  "Naskah, rencana, dan kode": "selesai",
+  "Rekaman suara": "selesai",
+  "Pemeriksaan penuh": "periksa belum dijalankan",
+  "Pratinjau dari versi ini": "belum dibuat dari versi ini",
+  "Matriks naskah dan gambar": "matriks naskah dan gambar belum lulus",
+  "Penilai kedua": "penilai kedua belum mengisi",
+  "Persetujuan pengguna": "belum disetujui. Jalankan alat/setuju.mjs dengan kutipan pesan pengguna",
+  "Render final": "belum",
+  "Serah": "belum"
+ },
+ "berikutnya": "node alat/periksa.mjs --cerita run-or-fight"
+}
