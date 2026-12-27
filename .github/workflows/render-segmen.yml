@@ -24,6 +24,7 @@ jobs:
       - run: node alat/film.mjs --cerita "$CERITA" --mutu final --tanpa-suara --cek-gerbang
       - id: r
         run: |
+          mkdir -p rencana
           node alat/rencana-segmen.mjs --cerita "$CERITA" --mesin "$MESIN" --daftar "$DAFTAR" --keluar rencana > rencana/ringkas.json
           echo "shard=$(node -e 'console.log(JSON.stringify(JSON.parse(require("fs").readFileSync("rencana/plan.json","utf8")).shard))')" >> "$GITHUB_OUTPUT"
           cat rencana/plan.json
